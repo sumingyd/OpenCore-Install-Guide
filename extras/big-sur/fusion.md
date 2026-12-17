@@ -4,70 +4,70 @@ search: false
 
 # VMware Fusion
 
-## Requirements
+## 要求
 
 * VMware Fusion
-* Java (both the JRE and JDK work)
-* A computer running macOS
-* The desired macOS installation software installed to /Applications
-* A USB attached hard disk or SSD, or an internal disk that can be passed through entirely
+* Java（JRE 和 JDK 均可）
+* 一台运行 macOS 的电脑
+* 已安装到 /Applications 的所需 macOS 安装程序
+* 一块 USB 外接硬盘或 SSD，或者一整块可以完全直通的内部磁盘
 
-## Converting Installation Media
+## 转换安装介质
 
-VMware cannot directly use a raw disk image, so we'll create a linked VMDK, which will allow you to use it as a virtual hard drive in VMware Fusion.
+VMware 无法直接使用原始磁盘镜像，因此我们会创建一个链接式 VMDK，以便在 VMware Fusion 中把它当作虚拟硬盘使用。
 
-Download raw2vmdk from [here](../../extra-files/raw2vmdk.jar), and put it in the same directory as the `.img` file. Then, run the following command:
+从[这里](../../extra-files/raw2vmdk.jar)下载 raw2vmdk，放到与 `.img` 文件相同的目录中，然后运行以下命令：
 
 ```bash
-### Change "Install macOS Big Sur Beta" if the name of the .img file differs
+### 如果 .img 文件名不同，请修改 "Install macOS Big Sur Beta"
 java -jar raw2vmdk.jar "Install macOS Big Sur Beta.img" "Install macOS Big Sur Beta.vmdk"
 ```
 
-This will create a VMDK that references the `.img` file (the raw disk image) for VMware to use. If you're going to move this vmdk or transfer it to another computer, you must move the img file along with it.
+这会创建一个引用 `.img`（原始磁盘镜像）的 VMDK 供 VMware 使用。如果你打算移动这个 vmdk 或把它传到另一台电脑，必须把 img 文件一起移动。
 
-## Installing macOS Big Sur in VMware Fusion
+## 在 VMware Fusion 中安装 macOS Big Sur
 
-You have two options here: pass through a raw disk, or pass through an entire USB device. The steps are not that different for both, so they'll be combined here.
+这里有两个选择：直通一块原始磁盘，或者直通整个 USB 设备。两者的步骤差别不大，因此这里合并介绍。
 
-1. (Skip this if you are doing USB passthrough) For raw disk passthrough, attach the disk that is your target for macOS installation, and  create a virtual hard disk that references it to use with Fusion.
+1. （如果使用 USB 直通可跳过此步）对于原始磁盘直通，先接上作为 macOS 安装目标的磁盘，然后创建一个引用它的虚拟硬盘供 Fusion 使用。
 
-    Note: You may need to remove the partitions of the disk before using it.
+    注意：使用前你可能需要先删除该磁盘上的分区。
 
     ```bash
     diskutil list
-    # locate the external disk that matches, and replace /dev/disk3 below with the device path.
+    # 找到匹配的外接磁盘，并用实际的设备路径替换下面的 /dev/disk3
     sudo /Applications/VMware\ Fusion.app/Contents/Library/vmware-rawdiskCreator create /dev/disk3 fullDevice RawHDD ide
     ```
 
-2. Next, start VMware Fusion. You should see the homepage. If not, close any window that opened and select `File` > `New` from the menu bar.
+2. 接着启动 VMware Fusion。你应该会看到主页。如果没有，关闭已打开的窗口，然后从菜单栏选择 `File` > `New`。
     ![](../../images/extras/big-sur/fusion/homepage.png)
-3. Select the "Create a custom virtual machine" option, and select macOS 10.15 (as 10.16/11 isn't available).
+3. 选择「Create a custom virtual machine」选项，并选择 macOS 10.15（因为 10.16/11 还不可选）。
     ![](../../images/extras/big-sur/fusion/choose-os.png)
-4. Select "Use an existing virtual disk" at the screen below.
+4. 在下面的界面中选择「Use an existing virtual disk」。
     ![](../../images/extras/big-sur/fusion/choose-virtual-disk.png)
-5. Then, click "Choose virtual disk" and select the `Install macOS Beta.vmdk` vmdk we made earlier. If you want to make sure VMware does not copy the disk to where you will be storing the VM (for example, if you are low on space), select "Share this virtual disk with the virtual machine that created it".
+5. 然后点击「Choose virtual disk」，选择我们之前创建的 `Install macOS Beta.vmdk`。如果你希望确保 VMware 不会把磁盘复制到存放虚拟机的目录（例如磁盘空间紧张时），请勾选「Share this virtual disk with the virtual machine that created it」。
     ![](../../images/extras/big-sur/fusion/choose-virtual-disk-finder.png)
-    Once done, it should look like this.
+    完成后应该像这样。
     ![](../../images/extras/big-sur/fusion/choose-virtual-disk-filled.png)
-6. Hit Continue, then click "Customize Settings". Make sure to save the VM to somewhere that's not the disk you are passing through.
+6. 点击 Continue，然后点击「Customize Settings」。请确保把虚拟机保存到不在你所直通磁盘上的位置。
 
-    Once done, you should arrive at a screen that looks like this.
+    完成后，你应该会看到类似下面的界面。
     ![](../../images/extras/big-sur/fusion/vm-settings-home.png)
-7. First, select "Processors & Memory", and set the memory to at least 4096 MB.
-8. (If you are doing raw disk passthrough, skip this step) Select "Show All" and click "USB & Bluetooth". Plug in your USB device and under "Plug In Action", change it from "Ask what to do" to "Connect to the VM". It should look similar to this when done. (In this case, "VIA AmazonBasics Hard Drive Enclos" is my device.)
+7. 首先选择「Processors & Memory」，把内存设置为至少 4096 MB。
+8. （如果使用原始磁盘直通，请跳过此步）选择「Show All」并点击「USB & Bluetooth」。插入你的 USB 设备，然后在「Plug In Action」中把「Ask what to do」改为「Connect to the VM」。完成后应该和下图类似。（这里的设备是「VIA AmazonBasics Hard Drive Enclos」。）
     ![](../../images/extras/big-sur/fusion/vm-settings-usb.png)
-    Then, close the window.
-9. (If you are doing USB passthrough, skip steps 9 through 13) Close the window and close VMware Fusion. Locate the "macOS 10.15.vmwarevm" (or whatever you named it when saving) folder in Finder, and right click > "Show Package Contents".
+    然后关闭窗口。
+9. （如果使用 USB 直通，请跳过第 9 到 13 步）关闭窗口并退出 VMware Fusion。在 Finder 中找到「macOS 10.15.vmwarevm」文件夹（或你保存时起的名字），右键点击 >「显示包内容」。
 
-    The result should look like the image below.
+    结果应该如下图所示。
     ![](../../images/extras/big-sur/fusion/vm-folder.png)
-10. Open the vmx (not vmxf or vmx.lck folder) file in TextEdit. It should look something like this:
+10. 用文本编辑器打开 vmx 文件（不是 vmxf，也不是 vmx.lck 文件夹）。内容应该类似这样：
     ![](../../images/extras/big-sur/fusion/vmx-initial.png)
-11. Find the lines starting with `sata0:1`:
+11. 找到以 `sata0:1` 开头的行：
     ![](../../images/extras/big-sur/fusion/vmx-find.png)
-12. Replace all the lines starting with `sata0:1` with the following. Replace `<path/to/vmdk>` with the full path to RawHDD.vmdk, created earlier above.
+12. 把所有以 `sata0:1` 开头的行替换为下面的内容。把 `<path/to/vmdk>` 替换为前面创建的 RawHDD.vmdk 的完整路径。
 
-    Tip: Find it in Finder, then right click, hold down option, and select 'Copy "RawHDD.vmdk" as Pathname' to get the full path easily.
+    提示：在 Finder 中找到它，右键点击，按住 option 并选择「拷贝"RawHDD.vmdk"为路径名」，就能方便地得到完整路径。
 
     ```
     sata0:1.fileName = "<path/to/vmdk>"
@@ -75,28 +75,28 @@ You have two options here: pass through a raw disk, or pass through an entire US
     sata0:1.deviceType = "rawDisk"
     ```
 
-    It should look something like the below when done.
+    完成后应该和下图类似。
     ![](../../images/extras/big-sur/fusion/vmx-edited.png)
-13. Save and quit TextEdit, and reopen VMware Fusion. Your VM should automatically open, but if not, open it from the Virtual Machine Library.
+13. 保存并退出文本编辑器，然后重新打开 VMware Fusion。你的虚拟机应该会自动打开，如果没有，请从虚拟机资源库中打开它。
 
-14. Select "Virtual Machine" > "Power On To Firmware" from the menu bar, so that we can boot to the VM BIOS.
+14. 从菜单栏选择「Virtual Machine」>「Power On To Firmware」，这样我们就能进入虚拟机的 BIOS。
 
-    * (For raw disk passthrough) If you get prompted for your password when you do this, enter it. Even though the prompt mentions Boot Camp disks, it is still working normally.
+    * （对于原始磁盘直通）如果此时提示输入密码，请输入。虽然提示中提到了 Boot Camp 磁盘，但它实际上还是在正常工作。
 
-    * If you get an error that the resource is busy like below, run the following in Terminal and try again:
+    * 如果遇到如下「资源忙」的错误，请在终端中运行以下命令后重试：
 
     ```bash
     diskutil list
-    # replace /dev/disk3 below with the proper device path. for raw disk passthrough, it was found before
+    # 用正确的设备路径替换下面的 /dev/disk3。原始磁盘直通的情况前面已经找到过
     sudo diskutil unmountDisk /dev/disk3
     ```
 
     ![](../../images/extras/big-sur/fusion/vm-in-use-error.png)
-15. You should get to the VM Boot Manager, as shown below. Select the first hard drive ("EFI VMware Virtual SATA Hard Drive (0.0)). The VM should start booting the Big Sur installer.
+15. 你应该会进入虚拟机的启动管理器，如下图所示。选择第一块硬盘（「EFI VMware Virtual SATA Hard Drive (0.0)」）。虚拟机应该会开始引导 Big Sur 安装器。
     ![](../../images/extras/big-sur/fusion/vm-boot-manager.png)
-16. Complete the installation as you would on any other device.
-     the installation is complete, and you are at the Welcome screen, select "Virtual Machine" > "Shut Down" from the menu bar.
+16. 像在其他设备上一样完成安装。
+    安装完成并进入欢迎界面后，从菜单栏选择「Virtual Machine」>「Shut Down」。
 
-    If needed, add your prepared EFI to the EFI partition on the device, then eject it.
+    如有需要，把你准备好的 EFI 添加到该设备的 EFI 分区，然后推出它。
 
-    Place the drive back in your hack and boot normally. You now have Big Sur!
+    把硬盘放回你的黑苹果并正常启动。现在你就拥有 Big Sur 了！

@@ -2,111 +2,111 @@
 search: false
 ---
 
-# OpenCore and macOS 11: Big Sur
+# OpenCore 与 macOS 11：Big Sur
 
-It's that time of year again and with it, and a new macOS beta has been dropped. Here's all the info you need to get started.
+又到了一年中的这个时候，随之而来的还有全新的 macOS 测试版。下面是你开始之前需要的全部信息。
 
-::: tip Reminder
+::: tip 提醒
 
-**This page will be a small discussion on exactly what you need to prepare for Big Sur, a more in depth look into what's changed on Big Sur can be found here:**
+**本页会简要说明你为 Big Sur 需要做哪些准备，关于 Big Sur 变化的更深入介绍见：**
 
-* [What's new in macOS 11, Big Sur!](https://sumingyd.github.io/hackintosh/updates/2020/11/12/bigsur-new.html)
+* [macOS 11 Big Sur 有哪些新变化！](https://sumingyd.github.io/hackintosh/updates/2020/11/12/bigsur-new.html)
 
 :::
 
-## Table of Contents
+## 目录
 
 [[toc]]
 
-## Prerequisites
+## 前提条件
 
-Before we can jump head first into installing Big Sur, we need to go over a few things:
+在直接跳进 Big Sur 的安装之前，我们需要先过一遍几件事：
 
-### A supported SMBIOS
+### 受支持的 SMBIOS
 
-Big Sur dropped a few Ivy Bridge and Haswell based SMBIOS from macOS, so see below that yours wasn't dropped:
+Big Sur 从 macOS 中移除了部分基于 Ivy Bridge 和 Haswell 的 SMBIOS，请确认你的机型不在下列被移除的名单中：
 
-* iMac14,3 and older
-  * Note iMac14,4 is still supported
-* MacPro5,1 and older
-* Macmini6,x and older
-* MacBook7,1 and older
-* MacBookAir5,x and older
-* MacBookPro10,x and older
+* iMac14,3 及更早机型
+  * 注意 iMac14,4 仍然受支持
+* MacPro5,1 及更早机型
+* Macmini6,x 及更早机型
+* MacBook7,1 及更早机型
+* MacBookAir5,x 及更早机型
+* MacBookPro10,x 及更早机型
 
-If your SMBIOS was supported in Catalina and isn't included above, you're good to go!
+如果你的 SMBIOS 在 Catalina 中受支持，且没有出现在上面的列表里，那就没问题！
 
-::: details Supported SMBIOS
+::: details 受支持的 SMBIOS
 
-SMBIOS still supported in macOS Big Sur:
+在 macOS Big Sur 中仍然受支持的 SMBIOS：
 
-* iMac14,4 and newer
-* MacPro6,1 and newer
-* iMacPro1,1 and newer
-* Macmini7,1 and newer
-* MacBook8,1 and newer
-* MacBookAir6,x and newer
-* MacBookPro11,x and newer
+* iMac14,4 及更新机型
+* MacPro6,1 及更新机型
+* iMacPro1,1 及更新机型
+* Macmini7,1 及更新机型
+* MacBook8,1 及更新机型
+* MacBookAir6,x 及更新机型
+* MacBookPro11,x 及更新机型
 
-For full list of supported SMBIOS including OS support, see here: [Choosing the right SMBIOS](../smbios-support.md)
+包含各系统支持情况的完整 SMBIOS 列表见：[选择正确的 SMBIOS](../smbios-support.md)
 
 :::
 
-For those wanting a simple translation for their Machines:
+对于想要简单替换机型的用户：
 
-* iMac13,1 should transition over to using iMac14,4
-* iMac13,2 should transition over to using iMac15,1
-* iMac14,2 and iMac14,3 should transition over to using iMac15,1
-  * Note: AMD CPU users with NVIDIA GPUs may find MacPro7,1 more suitable
-* iMac14,1 should transition over to iMac14,4
+* iMac13,1 应改用 iMac14,4
+* iMac13,2 应改用 iMac15,1
+* iMac14,2 和 iMac14,3 应改用 iMac15,1
+  * 注意：使用 NVIDIA 显卡的 AMD CPU 用户可能会发现 MacPro7,1 更合适
+* iMac14,1 应改用 iMac14,4
 
-### Supported hardware
+### 受支持的硬件
 
-Not much hardware has been dropped, though the few that have:
+被移除的硬件并不多，但有以下几项：
 
-* Official Ivy Bridge U, H and S CPUs.
-  * These CPUs will still boot without much issue, but note that no Macs are supported with consumer Ivy Bridge in Big Sur.
-  * Ivy Bridge-E CPUs are still supported thanks to being in MacPro6,1
-* Ivy Bridge iGPUs slated for removal
-  * HD 4000 and HD 2500, however currently these drivers are still present in 11.0.1
-* BCM4331 and BCM43224 based WiFi cards.
-  * See [Wireless Buyers guide](https://sumingyd.github.io/Wireless-Buyers-Guide/) for potential cards to upgrade to.
-  * Potential work-around is to inject a patched IO80211Family, see here for more details: [IO80211 Patches](https://github.com/khronokernel/IO80211-Patches)
-* Certain SATA controllers dropped
-  * For some reason, Apple removed the AppleIntelPchSeriesAHCI class from AppleAHCIPort.kext. Due to the outright removal of the class, trying to spoof to another ID (generally done by SATA-unsupported.kext) can fail for many and create instability for others.
-  * A partial fix is to inject Catalina's version with any conflicting symbols being patched. You can find a sample kext here: [Catalina's patched AppleAHCIPort.kext](https://github.com/dortania/OpenCore-Install-Guide/blob/master/extra-files/CtlnaAHCIPort.kext.zip)
-  * We recommend setting the MinKernel value to 20.0.0 for the kext `CtlnaAHCIPort.kext` to avoid any potential conflicts. This way, it will work in both Catalina and Big Sur so you can remove SATA-unsupported if you want.
+* 官方的 Ivy Bridge U、H 和 S 系列 CPU。
+  * 这些 CPU 仍然可以正常启动，但要注意 Big Sur 中已没有任何使用消费级 Ivy Bridge 的 Mac 受支持。
+  * Ivy Bridge-E CPU 由于搭载于 MacPro6,1，仍然受支持
+* 计划移除的 Ivy Bridge 核显
+  * HD 4000 和 HD 2500，不过目前这些驱动在 11.0.1 中依然存在
+* 基于 BCM4331 和 BCM43224 的无线网卡。
+  * 可以考虑升级的网卡见 [无线网卡购买指南](https://sumingyd.github.io/Wireless-Buyers-Guide/)。
+  * 一种可能的变通方案是注入打过补丁的 IO80211Family，详情见：[IO80211 补丁](https://github.com/khronokernel/IO80211-Patches)
+* 部分 SATA 控制器被移除
+  * 不知为何，苹果从 AppleAHCIPort.kext 中移除了 AppleIntelPchSeriesAHCI 类。由于该类被彻底移除，试图仿冒成其他 ID（通常由 SATA-unsupported.kext 完成）对很多人会失败，对另一些人则会造成不稳定。
+  * 部分修复方法是注入 Catalina 的版本并给冲突的符号打补丁。示例 kext 见：[打补丁的 Catalina AppleAHCIPort.kext](https://github.com/dortania/OpenCore-Install-Guide/blob/master/extra-files/CtlnaAHCIPort.kext.zip)
+  * 建议把 `CtlnaAHCIPort.kext` 的 MinKernel 设为 20.0.0，以避免潜在冲突。这样它就能同时在 Catalina 和 Big Sur 中工作，你也就（如果愿意）可以移除 SATA-unsupported。
 
-Other notable changes:
+其他值得注意的变化：
 
-* MSI Navi users no longer require the `ATY,rom`/`-wegnoegpu` patch to boot the installer
-* Stage 2 installation requiring working NVRAM
-  * Asus 9 series: For more info, see here: [Haswell ASUS Z97 Big Sur Update Thread](https://www.reddit.com/r/hackintosh/comments/jw7qf1/haswell_asus_z97_big_sur_update_and_installation/)
-  * X99 and X299 users with broken NVRAM will need to install on another machine and move the SSD when done
+* 使用 MSI Navi 显卡的用户不再需要 `ATY,rom`/`-wegnoegpu` 补丁即可启动安装器
+* 第二阶段安装需要可用的 NVRAM
+  * 华硕 9 系列：更多信息见 [Haswell ASUS Z97 Big Sur 升级讨论帖](https://www.reddit.com/r/hackintosh/comments/jw7qf1/haswell_asus_z97_big_sur_update_and_installation/)
+  * NVRAM 损坏的 X99 和 X299 用户需要先在另一台机器上安装，完成后再把 SSD 移过来
 
-### Up-to-date kexts, bootloader and config.plist
+### 最新的 kext、引导器与 config.plist
 
-Ensure that you have the latest version of OpenCore, kexts and config.plist so it won't have any odd compatibility issues. You can simply download and update OpenCore and kexts as mentioned here:
+请确保使用最新版本的 OpenCore、kext 和 config.plist，以免出现奇怪的兼容性问题。你可以按下面说明直接下载并更新 OpenCore 与 kext：
 
-* [Updating OpenCore and macOS](https://sumingyd.github.io/OpenCore-Post-Install/universal/update.html)
+* [更新 OpenCore 与 macOS](https://sumingyd.github.io/OpenCore-Post-Install/universal/update.html)
 
-If you're unsure what version of OpenCore you're using, you can run the following in terminal:
+如果不确定自己用的是哪个版本的 OpenCore，可以在终端运行：
 
 ```sh
 nvram 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:opencore-version
 ```
 
-* Note: The about command will require you to include bit `0x2` in `Misc -> Security -> ExposeSensitiveData`, recommended values for ExposeSensitiveData is `0x6` which includes bits `0x2` and `0x4`.
+* 注意：该命令需要你在 `Misc -> Security -> ExposeSensitiveData` 中包含 `0x2` 位，ExposeSensitiveData 的推荐值是 `0x6`，它包含 `0x2` 和 `0x4` 两位。
 
-#### AMD Note
+#### AMD 用户注意
 
-**Reminder for AMD Users**: Don't forget to update your kernel patches with those provided by AMD OS X, otherwise you'll be unable to boot Big Sur:
+**AMD 用户提醒**：别忘了用 AMD OS X 提供的补丁更新你的内核补丁，否则将无法启动 Big Sur：
 
-* [AMD OSX Patches](https://github.com/AMD-OSX/AMD_Vanilla/)
+* [AMD OSX 补丁](https://github.com/AMD-OSX/AMD_Vanilla/)
 
-#### Intel HEDT Note
+#### Intel HEDT 用户注意
 
-For X79, X99 and X299 users, pay close attention to the below. Big Sur has added new requirements for ACPI, so you'll need to grab some new SSDTs:
+X79、X99 和 X299 用户请特别注意以下内容。Big Sur 对 ACPI 提出了新的要求，因此需要准备一些新的 SSDT：
 
 * X79
   * [SSDT-UNC](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-UNC.dsl)
@@ -116,91 +116,91 @@ For X79, X99 and X299 users, pay close attention to the below. Big Sur has added
 * X299
   * [SSDT-RTC0-RANGE](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-RTC0-RANGE.dsl)
 
-For those who'd like precompiled files, see here:
+需要预编译文件的用户请看：
 
-* [Getting started with ACPI: Prebuilt SSDTs](https://sumingyd.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html)
+* [Getting started with ACPI：预编译 SSDT](https://sumingyd.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html)
 
-### Known issues
+### 已知问题
 
-With Big Sur, quite a bit broke. Mainly the following:
+Big Sur 带来了不少破坏，主要有以下这些：
 
 * Lilu
-  * Mainly user-space patching has severely broke, meaning certain functionality may have broken
-  * These include:
+  * 主要是用户空间补丁严重失效，意味着某些功能可能无法使用
+  * 包括：
     * DiskArbitrationFixup
     * MacProMemoryNotificationDisabler
     * SidecarEnabler
     * SystemProfilerMemoryFixup
     * NoTouchID
-    * WhateverGreen's DRM and -cdfon patches
+    * WhateverGreen 的 DRM 与 -cdfon 补丁
 * AirportBrcmFixup
-  * Forcing a specific driver to load with `brcmfx-driver=` may help
-    * BCM94352Z users for example may need `brcmfx-driver=2` in boot-args to resolve this, other chipsets will need other variables.
-  * Setting MaxKernel to 19.9.9 for AirPortBrcm4360_Injector.kext may help. More information [from the repo](https://github.com/acidanthera/AirportBrcmFixup/blob/master/README.md#please-pay-attention)
-* SATA Support broken
-  * Due to Apple dropping the AppleIntelPchSeriesAHCI class in AppleAHCIPort.kext
-  * To resolve, add [Catalina's patched AppleAHCIPort.kext](https://github.com/dortania/OpenCore-Install-Guide/blob/master/extra-files/CtlnaAHCIPort.kext.zip) with the MinKernel set to 20.0.0
-* XhciPortLimit broken in macOS 11.3 Beta 2 and newer
-  * With macOS 11.3 and newer, [XhciPortLimit is broken resulting in boot loops](https://github.com/dortania/bugtracker/issues/162). We advise users either install an older OS(ie. macOS 10.15, Catalina) or find a 11.2.3 or older Big Sur installer
-    * For education purposes, we have a copy provided here: [macOS 11.2.3 InstallAssistant(macOS)](https://archive.org/details/install-mac-os-11.2.3-20-d-91)
-    * If you've already [mapped your USB ports](https://sumingyd.github.io/OpenCore-Post-Install/usb/) and disabled `XhciPortLimit`, you can boot macOS 11.3+ without issue
+  * 通过 `brcmfx-driver=` 强制加载特定驱动可能有帮助
+    * 例如 BCM94352Z 用户可能需要在启动参数中加入 `brcmfx-driver=2` 来解决，其他芯片组需要其他变量。
+  * 将 AirPortBrcm4360_Injector.kext 的 MaxKernel 设为 19.9.9 可能有帮助。更多信息见[仓库说明](https://github.com/acidanthera/AirportBrcmFixup/blob/master/README.md#please-pay-attention)
+* SATA 支持失效
+  * 原因是苹果从 AppleAHCIPort.kext 中移除了 AppleIntelPchSeriesAHCI 类
+  * 解决办法是添加[打补丁的 Catalina AppleAHCIPort.kext](https://github.com/dortania/OpenCore-Install-Guide/blob/master/extra-files/CtlnaAHCIPort.kext.zip)，并将 MinKernel 设为 20.0.0
+* XhciPortLimit 在 macOS 11.3 Beta 2 及更新版本中失效
+  * 在 macOS 11.3 及更新版本中，[XhciPortLimit 失效并导致启动循环](https://github.com/dortania/bugtracker/issues/162)。我们建议用户要么安装较老的系统（如 macOS 10.15 Catalina），要么找到 11.2.3 或更早的 Big Sur 安装器
+    * 出于教学目的，我们在这里提供了一份副本：[macOS 11.2.3 安装助手（macOS）](https://archive.org/details/install-mac-os-11.2.3-20-d-91)
+    * 如果你已经[定制好 USB 端口](https://sumingyd.github.io/OpenCore-Post-Install/usb/)并禁用了 `XhciPortLimit`，则可以正常启动 macOS 11.3+
 
-And while not an issue, SIP has now gained a new bit so to properly disable SIP you need to set `csr-active-config` to `FF0F0000`. See here for more info: [Disabling SIP](../../troubleshooting/extended/post-issues.md#禁用-sip)
+另外（虽然不算问题）：SIP 新增了一位，因此要正确禁用 SIP，需要把 `csr-active-config` 设为 `FF0F0000`。更多信息见：[禁用 SIP](../../troubleshooting/extended/post-issues.md#禁用-sip)
 
-## Installation
+## 安装
 
-Guides have been updated to accommodate Big Sur, see the applicable OS environment for you:
+指南已经针对 Big Sur 更新，请根据你的操作系统环境查看：
 
-* [macOS users](../../installer-guide/mac-install.md)
-* [Windows users](../../installer-guide/windows-install.md)
-* [Linux users](../../installer-guide/linux-install.md)
+* [macOS 用户](../../installer-guide/mac-install.md)
+* [Windows 用户](../../installer-guide/windows-install.md)
+* [Linux 用户](../../installer-guide/linux-install.md)
 
-## Troubleshooting
+## 故障排除
 
-### Stuck at `Forcing CS_RUNTIME for entitlement`
+### 卡在 `Forcing CS_RUNTIME for entitlement`
 
-![Credit to Stompy for image](../../images/extras/big-sur/readme/cs-stuck.jpg)
+![图片由 Stompy 提供](../../images/extras/big-sur/readme/cs-stuck.jpg)
 
-This is actually the part at where macOS will seal the system volume, and where it may seem that macOS has gotten stuck. **DO NOT RESTART** thinking you're stuck, this will take quite some time to complete, otherwise you'll break your installation.
+这实际上是 macOS 在为系统卷加封（seal）的阶段，看起来像是卡住了。**不要**以为卡死就重启，这一步需要相当长的时间才能完成，否则会破坏你的安装。
 
-### Stuck at `PCI Configuration Begins` for Intel's X99 and X299 boards
+### Intel X99 与 X299 主板卡在 `PCI Configuration Begins`
 
 ![](../../images/extras/big-sur/readme/rtc-error.jpg)
 
-As previously mentioned, Intel HEDT motherboards may have some issues revolving around their RTC device in ACPI. To resolve, you'll need to look at your RTC device and see which regions are missing. For more information, see here: [SSDT-RTC0-RANGE.dsl](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-RTC0-RANGE.dsl)
+如前所述，Intel HEDT 主板可能会在 ACPI 中 RTC 设备相关的地方出现问题。要解决，你需要检查 RTC 设备并确认缺少哪些区域。更多信息见：[SSDT-RTC0-RANGE.dsl](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-RTC0-RANGE.dsl)
 
-### Stuck on `ramrod`(^^^^^^^^^^^^^)
+### 卡在 `ramrod`（^^^^^^^^^^^^^）
 
-![Credit to Notiflux for image](../../images/extras/big-sur/readme/ramrod.jpg)
+![图片由 Notiflux 提供](../../images/extras/big-sur/readme/ramrod.jpg)
 
-If you get stuck around the `ramrod` section (specifically, it boots, hits this error, and reboots again back into this, causing a loop), this hints that your SMC emulator is broken. To fix this, you have 2 options:
+如果你卡在 `ramrod` 这一段附近（具体表现是启动后遇到该错误，然后重启又回到这里，形成循环），这说明你的 SMC 模拟器出了问题。修复方法有两种：
 
-* Ensure you're using the latest builds of VirtualSMC and Lilu, with the `vsmcgen=1` boot-arg
-* Switch over to [Rehabman's FakeSMC](https://bitbucket.org/RehabMan/os-x-fakesmc-kozlek/downloads/) (you can use the `MinKernel`/`MaxKernel` trick mentioned above to restrict FakeSMC to Big Sur and up)
+* 确保使用最新版本的 VirtualSMC 和 Lilu，并加上 `vsmcgen=1` 启动参数
+* 改用 [Rehabman 的 FakeSMC](https://bitbucket.org/RehabMan/os-x-fakesmc-kozlek/downloads/)（可以用上文提到的 `MinKernel`/`MaxKernel` 技巧，把 FakeSMC 限制在 Big Sur 及更新版本）
 
-And when switching kexts, ensure you don't have both FakeSMC and VirtualSMC enabled in your config.plist, as this will cause a conflict.
+切换 kext 时，请确保 config.plist 中不要同时启用 FakeSMC 和 VirtualSMC，否则会产生冲突。
 
-### X79 and X99 Kernel Panic on IOPCIFamily
+### X79 和 X99 在 IOPCIFamily 上内核恐慌
 
-This is due to an unused uncore PCI Bridges being enabled in ACPI, and so IOPCIFamily will kernel panic when probing unknown devices. To resolve, you'll need to add [SSDT-UNC](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-UNC.dsl) to your system
+这是因为 ACPI 中启用了未使用的 uncore PCI 桥，导致 IOPCIFamily 在探测未知设备时发生内核恐慌。要解决，需要把 [SSDT-UNC](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-UNC.dsl) 添加到你的系统中
 
-### DeviceProperties injection failing
+### DeviceProperties 注入失败
 
-With Big Sur, macOS has become much pickier with devices being present in ACPI. Especially if you're injecting important properties for WhateverGreen or AppleALC, you may find they're no longer applying. To verify whether your ACPI defines your hardware, check for the `acpi-path` property in [IORegistryExplorer](https://github.com/khronokernel/IORegistryClone/blob/master/ioreg-210.zip):
+在 Big Sur 中，macOS 对 ACPI 中设备的定义变得更加挑剔。尤其是当你为 WhateverGreen 或 AppleALC 注入重要属性时，可能会发现它们不再生效。要验证你的 ACPI 是否定义了相应硬件，可以在 [IORegistryExplorer](https://github.com/khronokernel/IORegistryClone/blob/master/ioreg-210.zip) 中检查是否存在 `acpi-path` 属性：
 
 ![](../../images/extras/big-sur/readme/acpi-path.png)
 
-If no property is found, you'll need to create an SSDT that provides the full pathing as you likely have a PCI Bridge that is not documented in your ACPI tables. An example of this can be found here: [SSDT-BRG0](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-BRG0.dsl)
+如果找不到该属性，你需要创建一个提供完整路径的 SSDT，因为你的 PCI 桥很可能没有在 ACPI 表中被描述。示例见：[SSDT-BRG0](https://github.com/acidanthera/OpenCorePkg/tree/master/Docs/AcpiSamples/Source/SSDT-BRG0.dsl)
 
-* **Note**: This issue may also pop up in older versions of macOS, however Big Sur is most likely to have issues.
+* **注意**：这个问题在较老版本的 macOS 中也可能出现，不过 Big Sur 最容易遇到。
 
-### Keyboard and Mouse broken
+### 键盘和鼠标失效
 
-For certain legacy systems, you may notice that while the USB ports work your HID-based devices such as the keyboard and mouse may be broken. To resolve this, add the following patch:
+在某些老平台上，你可能会发现 USB 端口工作正常，但键盘、鼠标这类基于 HID 的设备却无法使用。要解决，请添加以下补丁：
 
-::: details IOHIDFamily Patch
+::: details IOHIDFamily 补丁
 
-config.plist -> Kernel -> Patch:
+config.plist -> Kernel -> Patch：
 
 | Key | Type | Value |
 | :--- | :--- | :--- |
@@ -217,34 +217,34 @@ config.plist -> Kernel -> Patch:
 | ReplaceMask | Data | |
 | Skip | Integer | 0 |
 
-[Source](https://applelife.ru/threads/ustanovka-macos-big-sur-11-0-beta-na-intel-pc-old.2944999/page-81#post-884400)
+[来源](https://applelife.ru/threads/ustanovka-macos-big-sur-11-0-beta-na-intel-pc-old.2944999/page-81#post-884400)
 
 :::
 
-### Early Kernel Panic on `max_cpus_from_firmware not yet initialized`
+### 早期内核恐慌 `max_cpus_from_firmware not yet initialized`
 
-If you receive an early kernel panic on `max_cpus_from_firmware not yet initialized`, this is due to the new `acpi_count_enabled_logical_processors` method added in macOS Big Sur's kernel. To resolve, please ensure you're on OpenCore 0.6.0 or newer with the `AvoidRuntimeDefrag` Quirk enabled.
+如果遇到 `max_cpus_from_firmware not yet initialized` 的早期内核恐慌，这是因为 macOS Big Sur 内核新增了 `acpi_count_enabled_logical_processors` 方法。要解决，请确保使用 OpenCore 0.6.0 或更新版本，并启用 `AvoidRuntimeDefrag` quirk。
 
-* **Note**: Due to how early this kernel panic happens, you may only be able to log it either via serial or rebooting in a known working install of macOS and checking your panic logged in NVRAM.
-  * Most users will see this panic simply as `[EB|#LOG:EXITBS:START]`
+* **注意**：由于这个内核恐慌发生得非常早，你可能只能通过串口日志，或者重启进入一个可用的 macOS 安装并查看 NVRAM 中记录的错误信息来获取它。
+  * 大多数用户看到的只会是 `[EB|#LOG:EXITBS:START]`
 
-::: details Example Kernel Panic
+::: details 内核恐慌示例
 
-On-screen:
+屏幕上：
 
 ![](../../images/extras/big-sur/readme/onscreen-panic.png)
 
-Via serial logging or NVRAM:
+通过串口日志或 NVRAM：
 
 ![](../../images/extras/big-sur/readme/apic-panic.png)
 
 :::
 
-::: details Legacy Edge Case
+::: details 遗留边缘情况
 
-On certain hardware, mainly the HP DC7900, the kernel still can't determine exactly how many threads your hardware supports. This will result in the aforementioned kernel panic and so we need to hard code the CPU core's value.
+在某些硬件上（主要是 HP DC7900），内核仍然无法准确判断你的硬件支持多少线程。这会导致前述的内核恐慌，因此我们需要把 CPU 核心数硬编码进去。
 
-To do this, Add the following patch(replacing the 04 from B8 **04** 00 00 00 C3 with the amount of CPU threads your hardware supports):
+做法是添加以下补丁（把 `B8 **04** 00 00 00 C3` 中的 04 替换为你硬件的 CPU 线程数）：
 
 | Key | Type | Value |
 | :--- | :--- | :--- |
@@ -263,45 +263,45 @@ To do this, Add the following patch(replacing the 04 from B8 **04** 00 00 00 C3 
 
 :::
 
-### Cannot update to newer versions of Big Sur
+### 无法更新到更新版本的 Big Sur
 
-Generally there's 2 main culprits:
+通常有两个主要原因：
 
-* [Broken Update Utility](#broken-update-utility)
-  * Most common error if running a beta, try this first
-* [Broken Seal](#broken-seal)
+* [更新工具失效](#更新工具失效)
+  * 在测试版上最常见，建议先试这一项
+* [密封损坏](#密封损坏)
 
-#### Broken Update Utility
+#### 更新工具失效
 
-Generally seen with every beta cycle, simply unenroll and enroll again:
+这在每个测试版周期中都很常见，简单地退出再重新加入即可：
 
 ```sh
-# Unenroll from beta catalog
+# 退出 beta 目录
 sudo /System/Library/PrivateFrameworks/Seeding.framework/Resources/seedutil unenroll
-# Enroll back in
+# 重新加入
 sudo /System/Library/PrivateFrameworks/Seeding.framework/Resources/seedutil enroll DeveloperSeed
 ```
 
-Then check back with settings, and it should pop up. If not, run the following:
+然后回到系统设置中检查，更新应该就会出现。如果没有，运行：
 
 ```sh
-# List software updates via terminal
+# 在终端中列出软件更新
 softwareupdate -l
 ```
 
-This should help kick the update utility back into gear. If you still have issues, check the [Broken Seal](#broken-seal) section.
+这应该能让更新工具重新运转起来。如果仍有问题，请查看[密封损坏](#密封损坏)一节。
 
-#### Broken Seal
+#### 密封损坏
 
-With Apple's new snapshotting for the system drive, they now depend heavily on this for OS updates to apply correctly. So when a drove's seal is broken, macOS will refuse to update the drive.
+随着苹果为系统盘引入快照机制，系统更新能否正常应用已经严重依赖它。因此当某个驱动器的密封被破坏时，macOS 会拒绝更新该驱动器。
 
-To verify yourself, check that `Snapshot Sealed` returns as YES:
+要自行验证，请确认 `Snapshot Sealed` 返回 YES：
 
 ```bash
-# List all APFS volumes
+# 列出所有 APFS 卷
 diskutil apfs list
 
-# Look for your system volume
+# 找到你的系统卷
 Volume disk1s8 A604D636-3C54-4CAA-9A31-5E1A460DC5C0
         ---------------------------------------------------
         APFS Volume Disk (Role):   disk1s8 (System)
@@ -317,42 +317,42 @@ Volume disk1s8 A604D636-3C54-4CAA-9A31-5E1A460DC5C0
         Snapshot Sealed:           Yes
 ```
 
-If it returns `Snapshot Sealed: Broken`, then you'll want to go through the following:
+如果返回 `Snapshot Sealed: Broken`，那么你需要按以下步骤处理：
 
-* Update to OpenCore 0.6.4 or newer
-  * Specifically commit [`ba10b5d`](https://github.com/acidanthera/OpenCorePkg/commit/1b0041493d4693f9505aa6415d93079ea59f7ab0) or newer is required
-* Revert to older snapshots
-  * Mainly for those who have tampered with the system volume
-  * See here how to revert: [Rolling back APFS Snapshots](../../troubleshooting/extended/post-issues.md#rolling-back-apfs-snapshot)
+* 更新到 OpenCore 0.6.4 或更新版本
+  * 具体来说需要提交 [`ba10b5d`](https://github.com/acidanthera/OpenCorePkg/commit/1b0041493d4693f9505aa6415d93079ea59f7ab0) 或更新的版本
+* 回退到较早的快照
+  * 主要适用于动过系统卷的用户
+  * 回退方法见：[回滚 APFS 快照](../../troubleshooting/extended/post-issues.md#rolling-back-apfs-snapshot)
 
-### Kernel Panic on `Rooting from the live fs`
+### 在 `Rooting from the live fs` 上内核恐慌
 
-Full error:
+完整错误：
 
 ```
 Rooting from the live fs of a sealed volume is not allowed on a RELEASE build
 ```
 
-This is due to issues around Secure Boot boot being enabled in Beta 10 with older versions of OpenCore. Simply update to 0.6.4 to resolve
+这是由于 Beta 10 中启用 Secure Boot 引导与旧版 OpenCore 之间的兼容问题，更新到 0.6.4 即可解决
 
-* Specifically commit [`ba10b5d`](https://github.com/acidanthera/OpenCorePkg/commit/1b0041493d4693f9505aa6415d93079ea59f7ab0) or newer is required
+* 具体来说需要提交 [`ba10b5d`](https://github.com/acidanthera/OpenCorePkg/commit/1b0041493d4693f9505aa6415d93079ea59f7ab0) 或更新的版本
 
-### Asus Z97 and HEDT(ie. X99 and X299) failing Stage 2 Installation
+### 华硕 Z97 与 HEDT（如 X99、X299）第二阶段安装失败
 
-With Big Sur, there's a higher reliance on native NVRAM for installation otherwise the installer will get stuck in a reboot loop. To resolve this you'll need to either:
+在 Big Sur 中，安装更加依赖原生 NVRAM，否则安装器会陷入重启循环。要解决，你需要：
 
-* Install Big Sur on another machine, then transfer the drive
-* Fix the motherboard's NVRAM
-  * mainly applicable with Asus's Z97 series
+* 在另一台机器上安装 Big Sur，然后把硬盘移过来
+* 修复主板的 NVRAM
+  * 主要适用于华硕 Z97 系列
 
-For the latter, see here: [Haswell ASUS Z97 Big Sur Update Thread](https://www.reddit.com/r/hackintosh/comments/jw7qf1/haswell_asus_z97_big_sur_update_and_installation/)
+对于后者，见：[Haswell ASUS Z97 Big Sur 升级讨论帖](https://www.reddit.com/r/hackintosh/comments/jw7qf1/haswell_asus_z97_big_sur_update_and_installation/)
 
-### Laptops kernel panicking on `cannot perform kext scan`
+### 笔记本在 `cannot perform kext scan` 上内核恐慌
 
-This is due to multiple copies of the same kext being in your kernel cache, and to be more specific having multiple copies of VoodooInput. Look over your `Kernel -> Add` and verify you only have 1 copy of VoodooInput enabled.
+这是因为内核缓存中存在同一 kext 的多个副本，具体来说是 VoodooInput 有多份拷贝。请检查 `Kernel -> Add`，确认只启用了一份 VoodooInput。
 
-* Note: Both VoodooI2C and VoodooPS2 have a bundled copy of VoodooInput, which you disable is up to personal preference
+* 注意：VoodooI2C 和 VoodooPS2 都自带一份 VoodooInput，禁用哪一份取决于个人偏好
 
-### Reboot on "AppleUSBHostPort::createDevice: failed to create device" on macOS 11.3+
+### macOS 11.3+ 出现 "AppleUSBHostPort::createDevice: failed to create device" 时重启
 
-This is due to [XhciPortLimit breaking with macOS 11.3 and newer](https://github.com/dortania/bugtracker/issues/162), to resolve you **must** disable XhciPortLimit under Kernel -> Quirks. Please ensure you've [mapped your USB ports correctly](https://sumingyd.github.io/OpenCore-Post-Install/usb/) before doing so.
+这是因为 [XhciPortLimit 在 macOS 11.3 及更新版本中失效](https://github.com/dortania/bugtracker/issues/162)，要解决，你**必须**在 Kernel -> Quirks 中禁用 XhciPortLimit。在此之前请确保已经[正确定制 USB 端口](https://sumingyd.github.io/OpenCore-Post-Install/usb/)。

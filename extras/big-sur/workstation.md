@@ -1,5 +1,1 @@
----
-search: false
----
-
-# Soon™
+# 敬请期待

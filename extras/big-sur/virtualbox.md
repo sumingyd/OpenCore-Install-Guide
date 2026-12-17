@@ -4,52 +4,52 @@ search: false
 
 # VirtualBox
 
-## Requirements
+## 要求
 
 * VirtualBox
-* A computer running macOS
-* The desired macOS installation software installed to /Applications
-* A USB attached hard disk or SSD
+* 一台运行 macOS 的电脑
+* 已安装到 /Applications 的所需 macOS 安装程序
+* 一块 USB 外接硬盘或 SSD
 
-## Converting Installation Media
+## 转换安装介质
 
-VirtualBox cannot directly use a raw disk image, so we're going to convert it to a `VDI`.
+VirtualBox 无法直接使用原始磁盘镜像，所以我们要把它转换成 `VDI`。
 
-`cd` to the location of the disk image and run the following:
+`cd` 到磁盘镜像所在的目录，然后运行：
 
 ```bash
-### Change "Install macOS Big Sur Beta" if the name of the .img file differs
+### 如果 .img 文件名不同，请修改 "Install macOS Big Sur Beta"
 VBoxManage convertfromraw "Install macOS Big Sur Beta.img" "Install macOS Big Sur Beta.vdi" --format VDI
 ```
 
-## Installing macOS in VirtualBox
+## 在 VirtualBox 中安装 macOS
 
-First, attach the USB disk that is your target for macOS installation, and create a virtual hard disk that references it to use with VirtualBox.  Note: You may need to remove the partitions of the disk before using it.  You will also need to edit the destination device.
+首先，接上作为 macOS 安装目标的 USB 磁盘，并创建一个引用它的虚拟硬盘供 VirtualBox 使用。注意：使用前你可能需要先删除该磁盘上的分区。你还需要修改目标设备。
 
 ```bash
 diskutil list
-# locate the external disk that matches, and replace /dev/disk3 below with the device path.
+# 找到匹配的外接磁盘，并用实际的设备路径替换下面的 /dev/disk3
 sudo VBoxManage internalcommands createrawvmdk -filename RawHDD.vmdk -rawdisk /dev/disk3
 ```
 
-Next, start VirtualBox as root and create a new macOS virtual machine.
+接着以 root 身份启动 VirtualBox，并新建一个 macOS 虚拟机。
 
 ```bash
 sudo VirtualBox
 ```
 
-* Name: Big Sur
-* Type: macOS 64bit
+* 名称：Big Sur
+* 类型：macOS 64bit
 
-* 2-4 CPU cores
-* 4-8 GB RAM
-* Do not create a virtual disk.
+* 2-4 个 CPU 核心
+* 4-8 GB 内存
+* 不要创建虚拟磁盘。
 
-Attach the disks that you've created in previous steps as shown:
+按下面所示，把前面步骤中创建的磁盘挂载上去：
 
 ![](../../images/extras/big-sur/virtualbox/vbox-storage.png)
 
-Now, close VirtualBox and add the following properties to the VM to allow it to boot.
+现在关闭 VirtualBox，为虚拟机添加以下属性以便它能够启动。
 
 ```bash
 sudo VBoxManage modifyvm "Big Sur" --cpuidset 00000001 000306a9 04100800 7fbae3ff bfebfbff
@@ -65,14 +65,14 @@ sudo VBoxManage setextradata "Big Sur" "VBoxInternal/Devices/smc/0/Config/Device
 sudo VBoxManage setextradata "Big Sur" "VBoxInternal/Devices/smc/0/Config/GetKeyFromRealSMC" 1
 ```
 
-Start VirtualBox as root, and start the VM.  The installer should begin to boot.  Complete the installation as you would on any other device.
+以 root 身份启动 VirtualBox，并启动虚拟机。安装器应该会开始引导。像在其他设备上一样完成安装。
 
 ```bash
 sudo VirtualBox
 ```
 
-When the installation is complete, and you are at the Welcome screen, send an ACPI shutdown signal to macOS and select shutdown.
+安装完成并进入欢迎界面后，向 macOS 发送 ACPI 关机信号并选择关机。
 
-Add your prepared EFI to the EFI partition on the USB device, and eject it.
+把你准备好的 EFI 放到该 USB 设备的 EFI 分区，然后推出它。
 
-Place the drive back in your hack and boot normally.
+把硬盘放回你的黑苹果并正常启动。
