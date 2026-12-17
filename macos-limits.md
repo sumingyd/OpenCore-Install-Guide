@@ -13,7 +13,7 @@
 * [无线网卡购买指南](https://sumingyd.github.io/Wireless-Buyers-Guide/)
   * 检查是否支持你的WiFi卡。
 * [避免购买指南](https://sumingyd.github.io/Anti-Hackintosh-Buyers-Guide/)
-  * 关于应该避免什么以及你的硬件可能会遇到什么陷阱的总体指南。（BTW. 这里是告诉你哪些硬件不被macOS支持且没有补丁可以被驱动）
+  * 关于应该避免什么以及你的硬件可能会遇到什么陷阱的总体指南。（这里也会告诉你哪些硬件不被macOS支持，且没有可用的补丁驱动）
 
 ## CPU 支持
 
@@ -27,7 +27,7 @@
   * Nehalem到Cascade Lake X得到了本指南的支持。
 * Intel Core “i” 和至强系列的笔记本电脑cpu
   * Arrandale 到 Ice Lake 得到了本指南的支持。
-  * 请注意，不支持Mobile Atoms  Celelron和 Pentum CPU
+  * 请注意，不支持移动版Atom、Celeron和Pentium CPU
 * AMD的桌面Bulldozer(15H)，Jaguar（16H）和Ryzen(17h) CPU
   * 笔记本电脑cpu **不**支持
   * 注意，AMD并不支持macOS的所有功能，请参见下文
@@ -46,11 +46,26 @@ SSE要求:
 
 * 所有Intel版本的OS X/macOS都需要SSE3
 * 所有64位版本的OS X/macOS都需要SSSE3
-  * F对于缺少SSSE3的cpu(例如某些64位奔腾)，我们建议运行32位用户空间 (`i386-user32`)
+  * 对于缺少SSSE3的cpu(例如某些64位奔腾)，我们建议运行32位用户空间 (`i386-user32`)
 * macOS 10.12及更新版本需要SSE4
 * macOS 10.14和更新版本需要SSE4.2
   * SSE4.1 cpu支持 [telemetrap.kext](https://forums.macrumors.com/threads/mp3-1-others-sse-4-2-emulation-to-enable-amd-metal-driver.2206682/post-28447707)
-  * 较新的AMD驱动程序也需要SSE4.2的金属支持。要解决这个问题，请参阅这里:[MouSSE: SSE4.2 emulation](https://forums.macrumors.com/threads/mp3-1-others-sse-4-2-emulation-to-enable-amd-metal-driver.2206682/)
+  * 较新的AMD驱动程序也需要SSE4.2才能提供Metal支持。要解决这个问题，请参阅这里:[MouSSE: SSE4.2 emulation](https://forums.macrumors.com/threads/mp3-1-others-sse-4-2-emulation-to-enable-amd-metal-driver.2206682/)
+* macOS 13及更新版本需要AVX2
+
+:::details macOS Ventura 与 AVX2 的详细信息
+
+macOS Ventura（macOS 13）删除了对Haswell架构以前的cpu的支持。许多用户空间现在都需要AVX2指令集，此外AMD北极星（Polaris）架构的显卡驱动以及一些kext中也用到了AVX2指令。虽然这些kext可以通过打[补丁](https://forums.macrumors.com/threads/monterand-probably-the-start-of-an-ongoing-saga.2320479/post-31125212)或[降级](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/92ff4244ae78de715977d9f8d054cdf9bdce4011/payloads/Kexts/Misc/NoAVXFSCompressionTypeZlib-AVXpel-v12.6.zip)的方式解决，但北极星架构的显卡驱动和大部分用户空间对AVX2的依赖过深，无法通过打补丁的方式解决。
+
+苹果在Ventura中留下了一个不使用AVX2指令集的dyld缓存，用于在苹果硅机器上支持Rosetta，但这个缓存默认不会被安装。你可以使用 [CryptexFixup](https://github.com/acidanthera/CryptexFixup) 强制安装这个dyld缓存，但是有如下几点：
+
+* 如果苹果为Rosetta添加了AVX2支持，他们可能会在未来的任何时候移除这个缓存
+* 将无法进行增量更新（1-3GB的小更新），你必须安装完整的更新（12GB），因为增量更新只包含苹果硅机器上的无AVX2缓存
+* 北极星架构的显卡仍然无法在无AVX2的机器上使用
+
+因为以上原因，Dortania指南将不再对Haswell架构以前的cpu提供Ventura（macOS 13）及以上的支持，这些cpu对应的页面将只针对Monterey（macOS 12）继续更新。
+
+:::
 
 固件要求:
 
@@ -74,8 +89,6 @@ SSE要求:
 
 特别注意事项:
 
-* Lilu和插件需要10.8或更新才能运行
-  * 我们建议在OS X的老版本中运行FakeSMC
 * OS X 10.6及更早版本要求启用RebuildAppleMemoryMap
   * 这是为了解决早期内核问题
 
@@ -85,28 +98,28 @@ SSE要求:
 
 基于普通内核的支持(即没有修改):
 
-| CPU Generation | 初始支持 | 最后支持版本 | 说明 | CPUID |
+| CPU 世代 | 初始支持 | 最后支持版本 | 说明 | CPUID |
 | :--- | :--- | :--- | :--- | :--- |
 | [Pentium 4](https://en.wikipedia.org/wiki/Pentium_4) | 10.4.1 | 10.5.8 | 仅用于开发工具包 | 0x0F41 |
 | [Yonah](https://en.wikipedia.org/wiki/Yonah_(microprocessor)) | 10.4.4 | 10.6.8 | 32-Bit | 0x0006E6 |
 | [Conroe](https://en.wikipedia.org/wiki/Conroe_(microprocessor)), [Merom](https://en.wikipedia.org/wiki/Merom_(microprocessor)) | 10.4.7 | 10.11.6 | No SSE4 | 0x0006F2 |
 | [Penryn](https://en.wikipedia.org/wiki/Penryn_(microarchitecture)) | 10.4.10 | 10.13.6 | No SSE4.2 | 0x010676 |
-| [Nehalem](https://en.wikipedia.org/wiki/Nehalem_(microarchitecture)) | 10.5.6 | <span style="color:green"> 当前 </span> | N/A | 0x0106A2 |
+| [Nehalem](https://en.wikipedia.org/wiki/Nehalem_(microarchitecture)) | 10.5.6 | 12.7.6 | N/A | 0x0106A2 |
 | [Lynnfield](https://en.wikipedia.org/wiki/Lynnfield_(microprocessor)), [Clarksfield](https://en.wikipedia.org/wiki/Clarksfield_(microprocessor)) | 10.6.3 | ^^ | No iGPU support 10.14+ | 0x0106E0 |
 | [Westmere, Clarkdale, Arrandale](https://en.wikipedia.org/wiki/Westmere_(microarchitecture)) | 10.6.4 | ^^ | ^^ | 0x0206C0 |
 | [Sandy Bridge](https://en.wikipedia.org/wiki/Sandy_Bridge) | 10.6.7 | ^^ | ^^ | 0x0206A0(M/H) |
 | [Ivy Bridge](https://en.wikipedia.org/wiki/Ivy_Bridge_(microarchitecture)) | 10.7.3 | ^^ | No iGPU support 12+ | 0x0306A0(M/H/G) |
 | [Ivy Bridge-E5](https://en.wikipedia.org/wiki/Ivy_Bridge_(microarchitecture)) | 10.9.2 | ^^ | N/A | 0x0306E0 |
-| [Haswell](https://en.wikipedia.org/wiki/Haswell_(microarchitecture)) | 10.8.5 | ^^ | ^^ | 0x0306C0(S) |
+| [Haswell](https://en.wikipedia.org/wiki/Haswell_(microarchitecture)) | 10.8.5 | <span style="color:green"> 当前 </span> | 13+ 不支持核显 | 0x0306C0(S) |
 | [Broadwell](https://en.wikipedia.org/wiki/Broadwell_(microarchitecture)) | 10.10.0 | ^^ | ^^ | 0x0306D4(U/Y) |
-| [Skylake](https://en.wikipedia.org/wiki/Skylake_(microarchitecture)) | 10.11.0 | ^^ | ^^ | 0x0506e3(H/S) 0x0406E3(U/Y) |
+| [Skylake](https://en.wikipedia.org/wiki/Skylake_(microarchitecture)) | 10.11.0 | ^^ | 当前 | 0x0506e3(H/S) 0x0406E3(U/Y) |
 | [Kaby Lake](https://en.wikipedia.org/wiki/Kaby_Lake) | 10.12.4 | ^^ | ^^ | 0x0906E9(H/S/G) 0x0806E9(U/Y) |
 | [Coffee Lake](https://en.wikipedia.org/wiki/Coffee_Lake) | 10.12.6 | ^^ | ^^ | 0x0906EA(S/H/E) 0x0806EA(U)|
 | [Amber](https://en.wikipedia.org/wiki/Kaby_Lake#List_of_8th_generation_Amber_Lake_Y_processors), [Whiskey](https://en.wikipedia.org/wiki/Whiskey_Lake_(microarchitecture)), [Comet Lake](https://en.wikipedia.org/wiki/Comet_Lake_(microprocessor)) | 10.14.1 | ^^ | ^^ | 0x0806E0(U/Y) |
 | [Comet Lake](https://en.wikipedia.org/wiki/Comet_Lake_(microprocessor)) | 10.15.4 | ^^ | ^^ | 0x0906E0(S/H)|
 | [Ice Lake](https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)) | ^^ | ^^ | ^^ | 0x0706E5(U) |
 | [Rocket Lake](https://en.wikipedia.org/wiki/Rocket_Lake) | ^^ | ^^ | 需要 Comet Lake CPUID | 0x0A0671 |
-| [Tiger Lake](https://en.wikipedia.org/wiki/Tiger_Lake_(microprocessor)) | <span style="color:red"> N/A </span> | <span style="color:red"> N/A </span> | <span style="color:red"> 未经测试 </span> | 0x0806C0(U) |
+| 更新的 CPU | <span style="color:red"> N/A </span> | ^^ | ^^ | N/A |
 
 :::
 
@@ -117,12 +130,13 @@ SSE要求:
 * 依赖AppleHV的虚拟机
   * 这包括VirtualBox、VMWare、Parallels、Docker、Android Studio等
   * VirtualBox 6、VMware 10和Parallels 13.1.0确实支持它们自己的虚拟机管理程序，但是使用这些过时的虚拟机软件会带来很大的安全威胁
-* Adobe支持
+* Adobe 以及 Intel MKL/OneAPI 库支持
   * 大多数Adobe套件依赖于英特尔的Memfast指令集，在使用AMD cpu时会导致崩溃
-  * 你可以禁用功能，如RAW支持，以避免崩溃:[Adobe 修复](https://gist.github.com/naveenkrdy/26760ac5135deed6d0bb8902f6ceb6bd)
+  * 其他应用会使用英特尔的MKL/OneAPI库，这些库假定macOS只运行在英特尔cpu上，因此在AMD平台上无法正常工作
+  * 你可以使用 [AMDFriend](https://github.com/NyaomiDEV/AMDFriend) 之类的补丁工具来绕过这个问题
 * 32位支持
-  * 对于那些仍然依赖于32位软件在Mojave和以下，注意香草补丁不支持32位指令
-  *解决方法是安装一个 [自定义内核](https://files.amd-osx.com/?dir=Kernels), 但是你失去了iMessage支持，这些内核没有提供支持
+  * 对于那些仍然依赖32位软件的用户（Mojave及更早版本），请注意原版补丁不支持32位指令
+  * 一个变通的方法是安装一个 [自定义内核](https://files.amd-osx.com/?dir=Kernels), 但是你会失去iMessage支持，并且这些内核不提供技术支持
 * 许多应用程序的稳定性问题
   * 基于音频的应用程序最容易出现问题，例如Logic Pro
   * DaVinci Resolve也有零星的问题
@@ -131,87 +145,17 @@ SSE要求:
 
 ## GPU 支持
 
-由于市场上GPU的数量几乎是无限的，GPU支持变得更加复杂，但总体划分如下:
+:::tip
 
-* AMD基于GCN的gpu支持最新版本的macOS
-  * 但是不支持AMD apu
-  * AMD的[基于Lexa的核心](https://www.techpowerup.com/gpu-specs/amd-lexa.g806) 从北极星系列也不支持
-  * 特别提醒MSI Navi用户:[安装程序不能与5700XT 一起工作 #901](https://github.com/acidanthera/bugtracker/issues/901)
-    * 此问题在macOS 11 (Big Sur)中不再存在。
-* NVIDIA的GPU支持很复杂:
-  * [Maxwell(9XX)](https://en.wikipedia.org/wiki/GeForce_900_series) 和 [Pascal(10XX)](https://en.wikipedia.org/wiki/GeForce_10_series) gpu仅限于macOS 10.13: High Sierra
-  * [英伟达的Turing(20XX,](https://en.wikipedia.org/wiki/GeForce_20_series)[16XX)](https://en.wikipedia.org/wiki/GeForce_16_series) gpu**在任何版本的macOS中都不支持**
-  * [英伟达的Ampere(30XX)](https://en.wikipedia.org/wiki/GeForce_30_series) gpu **在任何版本的macOS中都不支持**
-  * [英伟达的Kepler(6XX,](https://en.wikipedia.org/wiki/GeForce_600_series)[7XX)](https://en.wikipedia.org/wiki/GeForce_700_series) gpu支持到macOS 11: Big Sur
-* 英特尔的 [GT2+ tier](https://en.wikipedia.org/wiki/Intel_Graphics_Technology) 系列igpu
-  * 本指南涵盖了Ivy Bridge through Ice Lake iGPU support
-    *关于GMA系列iGPUs的信息可以在这里找到:[GMA Patching](https://sumingyd.github.io/OpenCore-Post-Install/gpu-patching/)
-  * 注意:GT2指iGPU层，Pentiums、Celerons和Atoms上的低端GT1 iGPU在macOS中不支持
-
-对于**使用离散gpu的笔记本电脑**，有一个重要的注意事项:
-
-* 90%的离散gpu无法工作，因为它们连接在macOS不支持的配置中(可切换图形)。使用NVIDIA离散gpu，这通常被称为Optimus。由于无法使用这些离散的gpu进行内部显示，因此通常建议禁用它们并关闭它们(将在本指南的后面介绍)。
-* 然而，在某些情况下，离散GPU为任何外部输出(HDMI、mini DisplayPort等)供电，这些输出可能工作，也可能不工作;如果它会工作,你将不得不让卡运行。
-* 然而，有些笔记本电脑很少没有可切换的图形，因此可以使用离散卡(如果macOS支持)，但连接和设置通常会导致问题。
-
-**有关支持的gpu的完整列表，请参阅 [显卡购买指南](https://sumingyd.github.io/GPU-Buyers-Guide/)**
-
-:::details 详细的Intel GPU支持图表
-
-| GPU Generation | 初始版本 | 最后支持版本 | 备注 |
-| :--- | :--- | :--- | :--- |
-| [3rd Gen GMA](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Third_generation) | 10.4.1 | 10.7.5 | [需要32位内核和补丁](https://sumingyd.github.io/OpenCore-Post-Install/gpu-patching/legacy-intel/) |
-| [4th Gen GMA](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen4) | 10.5.0 | ^^ | ^^ |
-| [Arrandale(HD Graphics)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen5) | 10.6.4 | 10.13.6 | 只支持LVDS，不支持eDP和外部输出 |
-| [Sandy Bridge(HD 3000)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen6) | 10.6.7 | ^^ | N/A |
-| [Ivy Bridge(HD 4000)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen7) | 10.7.3 | 11.7.x | ^^ |
-| [Haswell(HD 4XXX, 5XXX)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen7) | 10.8.5 | 12.6.x | ^^ |
-| [Broadwell(5XXX, 6XXX)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen8) | 10.10.0 | ^^ | ^^ |
-| [Skylake(HD 5XX)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen9) | 10.11.0 | ^^ | ^^ |
-| [Kaby Lake(HD 6XX)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen9) | 10.12.4 | <span style="color:green"> 当前 </span> | ^^ |
-| [Coffee Lake(UHD 6XX)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen9) | 10.13.6 | ^^ | ^^ |
-| [Comet Lake(UHD 6XX)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen9) | 10.15.4 | ^^ | ^^ |
-| [Ice Lake(Gx)](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen11) | 10.15.4 | ^^ | 需要 `-igfxcdc` 和 `-igfxdvmt` 启动参数 |
-| [Tiger Lake(Xe)](https://en.wikipedia.org/wiki/Intel_Xe) | <span style="color:red"> N/A </span> | <span style="color:red"> N/A </span> | <span style="color:red"> 没有可用的驱动程序 </span> |
-| [Rocket Lake](https://en.wikipedia.org/wiki/Rocket_Lake) | <span style="color:red"> N/A </span> | <span style="color:red"> N/A </span> | <span style="color:red"> 没有可用的驱动程序 </span> |
+有关兼容显卡的信息，请参阅 [显卡购买指南](https://sumingyd.github.io/GPU-Buyers-Guide/)。
 
 :::
 
-:::details 详细的AMD GPU支持图表
+对于**使用独立显卡的笔记本电脑**，有一个重要的注意事项:
 
-| GPU Generation | 初始支持 | 最后支持版本 | 备注 |
-| :--- | :--- | :--- | :--- |
-| [X800](https://en.wikipedia.org/wiki/Radeon_X800_series) | 10.3.x | 10.7.5 | 需要32位内核 |
-| [X1000](https://en.wikipedia.org/wiki/Radeon_X1000_series) | 10.4.x | ^^ | N/A |
-| [TeraScale](https://en.wikipedia.org/wiki/TeraScale_(microarchitecture)) | 10.4.x | 10.13.6 | ^^ |
-| [TeraScale 2/3](https://en.wikipedia.org/wiki/TeraScale_(microarchitecture)) | 10.6.x | ^^ | ^^ |
-| [GCN 1](https://en.wikipedia.org/wiki/Graphics_Core_Next) | 10.8.3 | 12.6.x | ^^ |
-| [GCN 2/3](https://en.wikipedia.org/wiki/Graphics_Core_Next) | 10.10.x | ^^ | ^^ |
-| [Polaris 10](https://en.wikipedia.org/wiki/Radeon_RX_400_series), [20](https://en.wikipedia.org/wiki/Radeon_RX_500_series) | 10.12.1 | <span style="color:green"> 当前 </span> | ^^ |
-| [Vega 10](https://en.wikipedia.org/wiki/Radeon_RX_Vega_series) | 10.12.6 | ^^ | ^^ |
-| [Vega 20](https://en.wikipedia.org/wiki/Radeon_RX_Vega_series) | 10.14.5 | ^^ | ^^ |
-| [Navi 10](https://en.wikipedia.org/wiki/Radeon_RX_5000_series) | 10.15.1 | ^^ | 需要 `agdpmod=pikera` 启动参数 |
-| [Navi 20](https://en.wikipedia.org/wiki/Radeon_RX_6000_series) | 11.4 | ^^ | <span style="color:yellow"> 目前只有一些Navi 21型号可以正常工作 </span> |
-
-:::
-
-:::details 详细的NVIDIA GPU支持图表
-
-| GPU Generation | 初始支持 | 最后支持版本 | 备注 |
-| :--- | :--- | :--- | :--- |
-| [GeForce 6](https://en.wikipedia.org/wiki/GeForce_6_series) | 10.2.x | 10.7.5 | 需要32位内核和 [NVCAP 补丁](https://sumingyd.github.io/OpenCore-Post-Install/gpu-patching/nvidia-patching/) |
-| [GeForce 7](https://en.wikipedia.org/wiki/GeForce_7_series) | 10.4.x | ^^ | [需要 NVCAP 补丁](https://sumingyd.github.io/OpenCore-Post-Install/gpu-patching/nvidia-patching/) |
-| [Tesla](https://en.wikipedia.org/wiki/Tesla_(microarchitecture)) | 10.4.x | 10.13.6 | ^^ |
-| [Tesla v2](https://en.wikipedia.org/wiki/Tesla_(microarchitecture)#Tesla_2.0) | 10.5.x | ^^ | ^^ |
-| [Fermi](https://en.wikipedia.org/wiki/Fermi_(microarchitecture)) | 10.7.x | ^^ | ^^ |
-| [Kepler](https://en.wikipedia.org/wiki/Kepler_(microarchitecture)) | 10.7.x | 11.7.x | N/A |
-| [Kepler v2](https://en.wikipedia.org/wiki/Kepler_(microarchitecture)) | 10.8.x | ^^ | ^^ |
-| [Maxwell](https://en.wikipedia.org/wiki/Maxwell_(microarchitecture)) | 10.10.x | 10.13.6 | [Requires NVIDIA Web Drivers](https://www.nvidia.com/download/driverResults.aspx/149652/) |
-| [Pascal](https://en.wikipedia.org/wiki/Pascal_(microarchitecture)) | 10.12.4 | ^^ | ^^ |
-| [Turing](https://en.wikipedia.org/wiki/Turing_(microarchitecture)) | <span style="color:red"> N/A </span> | <span style="color:red"> N/A </span> | <span style="color:red"> 没有可用的驱动程序 </span> |
-| [Ampere](https://en.wikipedia.org/wiki/Ampere_(microarchitecture)) | ^^ | ^^ | ^^ |
-
-:::
+* 90%的独立显卡无法工作，因为它们连接在macOS不支持的配置中(可切换图形)。使用NVIDIA独立显卡时，这通常被称为Optimus。由于无法使用这些独立显卡进行内部显示，因此通常建议禁用它们并关闭它们(将在本指南的后面介绍)。
+* 然而，在某些情况下，独立显卡为所有外部输出(HDMI、mini DisplayPort等)供电，这些输出可能工作，也可能不工作;如果能够工作，你将不得不让这张卡保持运行。
+* 然而，有些笔记本电脑很少没有可切换的图形，因此可以使用独立显卡(如果macOS支持)，但连接和设置通常会导致问题。
 
 ## 主板支持
 
@@ -226,7 +170,7 @@ SSE要求:
 
 ~~这些主板推荐使用macOS Big Sur或更早的.~~
 
-感谢CaseySJ，这已经在最新版本的AMD香草补丁中修复了!
+感谢CaseySJ，这已经在最新版本的AMD 原版补丁中修复了!
 
 :::
 
@@ -235,7 +179,7 @@ SSE要求:
 在大多数情况下，它支持所有SATA驱动器和大多数NVMe驱动器。只有少数例外:
 
 * **三星 PM981, PM991 和 美光 2200S NVMe SSDs**
-  * 这些ssd不兼容(导致内核恐慌)，因此需要[NVMeFix.kext](https://github.com/acidanthera/NVMeFix/releases) 来修复这些内核恐慌。注意，即使使用NVMeFix.kext，这些驱动器仍然可能导致引导问题。
+  * 这些ssd不兼容(导致内核崩溃)，因此需要[NVMeFix.kext](https://github.com/acidanthera/NVMeFix/releases) 来修复这些内核崩溃。注意，即使使用NVMeFix.kext，这些驱动器仍然可能导致引导问题。
   * 一个相关的说明，三星970 EVO Plus NVMe ssd也有同样的问题，但它在固件更新中得到了修复;获得更新(Windows通过三星魔术师或启动ISO) [这里](https://www.samsung.com/semiconductor/minisite/ssd/download/tools/).
   * 还要注意，在macOS中不支持使用[Intel Optane Memory](https://www.intel.com/content/www/us/en/architecture-and-technology/optane-memory.html) 或 [Micron 3D XPoint](https://www.micron.com/products/advanced-solutions/3d-xpoint-technology) 进行硬盘加速的笔记本电脑。一些用户报告说，Catalina在读写支持方面取得了成功，但我们强烈建议删除驱动器，以防止任何潜在的引导问题。
     * 请注意，如果在macOS中禁用了Optane部分，则英特尔Optane内存H10/H20型号是兼容的。更多信息可以在[这里](https://blog.csdn.net/weixin_46341175/article/details/126626808) ([中文原文](https://zhuanlan.zhihu.com/p/429073173))找到.
@@ -249,13 +193,13 @@ SSE要求:
 在macOS中，几乎所有有线网络适配器都有某种形式的支持，要么是内置驱动程序，要么是社区制作的kext。主要的例外:
 
 * Intel I225-V 2.5Gb NIC
-  * 再高端 Desktop Comet Lake 板上发现
-  * 需要设备属性: [来源](https://www.hackintosh-forum.de/forum/thread/48568-i9-10900k-gigabyte-z490-vision-d-er-läuft/?postID=606059#post606059) and [示例](config.plist/comet-lake.md#deviceproperties)
+  * 在高端桌面 Comet Lake 主板上可以找到
+  * 需要设备属性: [来源](https://www.hackintosh-forum.de/forum/thread/48568-i9-10900k-gigabyte-z490-vision-d-er-läuft/?postID=606059#post606059) 以及 [示例](config.plist/comet-lake.md#deviceproperties)
 * Intel I350 1Gb server NIC
   * 通常在Intel和Supermicro服务器的各种版本的板上找到
   * [需要设备属性](config-HEDT/ivy-bridge-e.md#deviceproperties)
 * Intel 10Gb server NICs
-  * 解决方案是 [X520 and X540 chipsets](https://www.tonymacx86.com/threads/how-to-build-your-own-imac-pro-successful-build-extended-guide.229353/)
+  * 解决方案是 [X520 和 X540 芯片组](https://www.tonymacx86.com/threads/how-to-build-your-own-imac-pro-successful-build-extended-guide.229353/)
 * Mellanox和Qlogic server网卡
 
 ## 无线网络

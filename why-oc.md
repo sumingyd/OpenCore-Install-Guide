@@ -1,4 +1,4 @@
-# 为什么OpenCore超过Clover和其他公司
+# 为什么选择OpenCore而不是Clover及其他引导器
 
 本节简要介绍了为什么社区已经过渡到OpenCore，并旨在消除社区中常见的一些误解。那些只是想要一台macOS机器的人可以跳过这一页。
 
@@ -7,8 +7,8 @@
 ## OpenCore特性
 
 * 更多的操作系统支持!
-  * OpenCore现在支持更多版本的OS X和macOS，而无需Clover和Chameleon必须实现的痛苦hack
-  * 这包括早在10.4、Tiger的操作系统，甚至是13的最新版本Ventura!
+  * OpenCore现在支持更多版本的OS X和macOS，而无需像Clover和Chameleon那样实现那些痛苦的hack
+  * 这包括从 OS X 10.4 一直到 macOS 26 的支持！
 * 平均而言，OpenCore系统的启动速度比使用Clover的系统要快，因为不必要的补丁要少
 * 更好的整体稳定性，补丁可以更精确:
   * [macOS 10.15.4 更新](https://www.reddit.com/r/hackintosh/comments/fo9bfv/macos_10154_update/)
@@ -19,8 +19,8 @@
   * [Vaulting](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html#Vault) 允许创建EFI快照防止不必要的修改
   * 真正的安全引导支持
     * 包括UEFI和苹果的变种
-* BootCamp切换和启动设备选择通过读取启动盘设置的NVRAM变量来支持，就像真正的Mac一样。
-* 通过引导支持引导热键。efi - hold启动时选择启动设备的选项或ESC, Cmd+R进入恢复或Cmd+Opt+P+R复位NVRAM。
+* 支持BootCamp切换和启动设备选择，其原理与真正的Mac一样，都是读取启动磁盘设置的NVRAM变量。
+* 通过 `boot.efi` 支持引导热键——启动时按住 `Option` 或 `ESC` 选择启动设备，按 `Cmd+R` 进入恢复模式，或按 `Cmd+Opt+P+R` 重置NVRAM。
 
 ### 软件支持
 
@@ -35,14 +35,14 @@
 
 ## OpenCore的缺点
 
-Clover的大部分功能实际上在OpenCore中以一些奇怪的形式得到了支持，但是在过渡时，你应该密切关注OpenCore缺失的功能，因为这可能会影响到你自己:
+Clover的大部分功能实际上都以某种 quirk 的形式在OpenCore中得到了支持，但是在过渡时，你应该密切关注OpenCore缺失的功能，因为这可能会影响到你自己:
 
 * 不支持引导基于mbr的操作系统
   * 解决方法是在OpenCore中链式加载rEFInd一次
 * 不支持基于uefi的VBIOS补丁
   * 但是在macOS中可以这样做
 * 不支持传统gpu的自动设备属性注入
-  * 例如:InjectIntel, InjectNVIDIA InjectAti
+  * 例如:InjectIntel、InjectNVIDIA 和 InjectAti
   * 然而,可以手动: [GPU patching](https://sumingyd.github.io/OpenCore-Post-Install/gpu-patching/)
 * 不支持IRQ冲突补丁
   * 可以使用 [SSDTTime](https://github.com/corpnewt/SSDTTime)
@@ -57,26 +57,6 @@ Clover的大部分功能实际上在OpenCore中以一些奇怪的形式得到了
 
 ## 常见的误区
 
-### OpenCore还是测试版，所以不稳定吗?
-
-简短的回答:不
-
-长答案:不是
-
-OpenCore的版本号并不代表项目的质量。相反，它更多的是一种看到项目的垫脚石的方式。Acidanthera仍然有很多他们想要做的项目，包括全面的改进和更多的功能支持。
-
-例如，OpenCore通过适当的安全审计以确保符合UEFI Secure Boot，并且是唯一经过这些严格审查并具有此类支持的Hackintosh引导加载程序。
-
-版本0.6.1最初被设计为OpenCore的官方发布版本，因为它将拥有适当的UEFI/Apple Secure Boot，并将是OpenCore作为公共工具发布的一周年。然而，由于macOS Big Sur周围的情况以及OpenCore的预链接器的重写以支持它，它决定将1.0.0推迟一年。
-
-目前的路线图：
-
-* 2019年:测试年
-* 2020年:安全启动之年
-* 2021年:改进之年
-
-所以请不要把版本号看作是一个障碍，而应该看作是值得期待的东西。
-
 ### OpenCore是否总是在其他操作系统中注入SMBIOS和ACPI数据?
 
 默认情况下，OpenCore将假设所有操作系统都应该平等对待ACPI和SMBIOS信息。这种想法的原因包括三个部分:
@@ -84,9 +64,9 @@ OpenCore的版本号并不代表项目的质量。相反，它更多的是一种
 * 这允许正确的多引导支持，如 [BootCamp](https://sumingyd.github.io/OpenCore-Post-Install/multiboot/bootcamp.html)
 * 避免制作不良的dsdt，并鼓励适当的ACPI实践
 * 避免信息被多次注入的边缘情况，通常在Clover中看到
-  * 例如：一旦启动boot.efi，你将如何处理SMBIOS和ACPI数据注入， 但后来被赶出去吗? 因此试图撤消它们可能相当危险。这就是为什么Clover的方法是不被允许的。
+  * 例如：当你在引导到 boot.efi 之后又被踢出来时，该如何处理已经注入的 SMBIOS 和 ACPI 数据？此时改动已经写入内存，试图撤销它们可能会相当危险。这就是Clover的做法不受认可的原因。
 
-然而，在OpenCore中有一些奇怪的地方允许SMBIOS注入受到macOS的限制，这是通过为macOS读取SMBIOS信息的地方打补丁实现的。 将 `CustomSMBIOSMode`设置为`Custom`的`CustomSMIOSGuid`选项可能会在未来中断，因此我们只建议在其他操作系统中某些软件中断的情况下使用此选项。为了最好的稳定性，请禁用这些选项。
+不过，OpenCore中有一些 quirk，可以通过给macOS读取SMBIOS信息的位置打补丁，让SMBIOS注入只对macOS生效。将 `CustomSMBIOSMode` 设置为 `Custom` 时使用的 `CustomSMIOSGuid` quirk 未来可能会失效，因此我们只建议在其他操作系统中有软件受影响时才使用这个选项。为了最佳的稳定性，请禁用这些 quirk。
 
 ### OpenCore需要全新安装吗?
 
@@ -100,7 +80,7 @@ OpenCore的版本号并不代表项目的质量。相反，它更多的是一种
 
 从OpenCore 0.6.2开始，你现在可以启动每个Intel版本的macOS，一直到OS X 10.4!正确的支持取决于您的硬件，所以请自行验证:[硬件限制](macos-limits.md)
 
-::: tip macOS安装库的详细信息
+::: details macOS安装图库
 
 Acidanthera测试了很多版本的OS X，我自己也在我的旧HP DC 7900 (Core2 Quad Q8300)上运行过很多版本的OS X。以下是我测试过的一小部分:
 
