@@ -25,7 +25,7 @@ module.exports = {
         '/': {
             lang: 'zh-CN',
             title: 'OpenCore安装指南',
-            description: '中文版OpenCore安装指南 - Ver.1.0.2'
+            description: '中文版OpenCore安装指南 - Ver.1.0.6'
         },
         '/zh/': {
             lang: 'en-US',
@@ -303,6 +303,7 @@ module.exports = {
                             '/extras/kaslr-fix',
                             '/extras/spoof',
                             '/extras/ventura',
+                            '/extras/tahoe',
                             ['https://github.com/sumingyd/OpenCore-Install-Guide/tree/master/clover-conversion', 'Clover 的转换（建设中）'],
                             '/extras/smbios-support.md',
                         ]

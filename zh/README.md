@@ -7,7 +7,7 @@ actionLink: prerequisites.md
 
 meta:
 - name: 描述
-  content: 当前支持的版本 0.8.8
+  content: 当前支持的版本 1.0.6
 ---
 
 # 此页面为中转页面
