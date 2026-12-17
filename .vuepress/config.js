@@ -304,7 +304,7 @@ module.exports = {
                             '/extras/spoof',
                             '/extras/ventura',
                             '/extras/tahoe',
-                            ['https://github.com/sumingyd/OpenCore-Install-Guide/tree/master/clover-conversion', 'Clover 的转换（建设中）'],
+                            ['/clover-conversion/', 'Clover 的转换'],
                             '/extras/smbios-support.md',
                         ]
                     },
