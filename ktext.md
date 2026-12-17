@@ -38,7 +38,7 @@
 除上述外，如果您的硬件不支持UEFI(2011年和更早的时代)，那么您将需要以下内容。请密切关注每一个条目，因为你可能不需要全部使用这4个条目:
 
 * [OpenUsbKbDxe.efi](https://github.com/acidanthera/OpenCorePkg/releases)
-  * 用于在 **行DuetPkg的传统系统**,上的OpenCore picker， [不推荐，甚至在UEFI(Ivy Bridge和更新的)上有害)](https://applelife.ru/threads/opencore-obsuzhdenie-i-ustanovka.2944066/page-176#post-856653)
+  * 用于**运行DuetPkg的传统系统**上的OpenCore选择器，[不推荐使用，在UEFI（Ivy Bridge及更新平台）上甚至有害](https://applelife.ru/threads/opencore-obsuzhdenie-i-ustanovka.2944066/page-176#post-856653)
 * [HfsPlusLegacy.efi](https://github.com/acidanthera/OcBinaryData/blob/master/Drivers/HfsPlusLegacy.efi)
   * HfsPlus的传统变体，用于缺乏RDRAND指令支持的系统。这通常见于Sandy Bridge和更老的(以及低端的Ivy Bridge(i3和Celerons))
   * 不要将其与HfsPlus.efi混合使用，根据您的硬件选择其中之一
@@ -46,6 +46,7 @@
   * 需要在OS X 10.7到10.9上引导恢复
     * 此文件与OpenCorePkg捆绑在EFI/OC/Drivers下
     * 注意:OpenDuet用户(例如:没有UEFI)将内置此驱动程序，不需要它
+  * 不需要用于 OS X 10.10 Yosemite 及更新版本
 
 这些文件将放在EFI的Drivers文件夹中
 
@@ -100,7 +101,7 @@ kext是**k**ernel**ext**ension,你可以把它想象成macOS的驱动程序，�
 * [SMCAMDProcessor](https://github.com/trulyspinach/SMCAMDProcessor)
   * 用于监控AMD zen系统的CPU温度
   * **正在积极开发中，可能不稳定**
-  * 需要 AMDRyzenCPUPowerManagement (查看 [AMD CPU 专用 Kexts](ktext.md#amd-cpu-specific-kexts))
+  * 需要 AMDRyzenCPUPowerManagement (查看 [AMD CPU 专用 Kexts](ktext.md#amd-cpu-专用-kexts))
   * 需要 macOS 10.13 或更新版本
 * [SMCRadeonSensors](https://github.com/ChefKissInc/SMCRadeonSensors)
   * 用于监控AMD GPU系统上的GPU温度
@@ -157,6 +158,7 @@ kext是**k**ernel**ext**ension,你可以把它想象成macOS的驱动程序，�
   * 对于大多数Intel网卡，基于I211的芯片组将需要SmallTreeIntel82576 kext
   * Intel的82578、82579、I217、I218和I219网卡得到官方支持
   * 需要OS X 10.9或更新版本，10.6-10.8旧的操作系统用户可以使用IntelSnowMausi代替
+  * 使用VT-d的用户以及搭载I219网卡的Rocket Lake及更新主板，可以使用 [Mieze的fork](https://github.com/Mieze/IntelMausiEthernet/releases)
 * [AppleIGB](https://github.com/donatengit/AppleIGB/releases)
   * 需要在macOS Monterey及以上版本上运行I211网卡
   * 可能在一些网卡上有不稳定的问题，建议留在Big Sur上并使用SmallTree
@@ -173,13 +175,15 @@ kext是**k**ernel**ext**ension,你可以把它想象成macOS的驱动程序，�
 * [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X/releases)
   * 用于Realtek的千兆以太网
   * v2.2.0及以下版本需要OS X 10.8及以上，v2.2.2版本需要macOS 10.12及以上，v2.3.0及以上版本需要macOS 10.14及以上
-  * **注意:** 有时最新版本的kext可能无法在让您的以太网正常工作。如果你看到这个问题，请尝试旧版本。
-* [LucyRTL8125Ethernet](https://www.insanelymac.com/forum/files/file/1004-lucyrtl8125ethernet/)
-  * 用于Realtek的2.5Gb以太网
+  * **注意:** 有时最新版本的kext可能无法让你的以太网正常工作。如果你遇到这个问题，请尝试旧版本。
+* [RTL812xLucy](https://github.com/Mieze/RTL812xLucy/releases)
+  * 用于Realtek的2.5Gb和5Gb以太网卡
   * 需要macOS 10.15或更新的版本
+  * **注意:** 如果这个kext无法正常工作，可以改用 [LucyRTL8125Ethernet](https://github.com/Mieze/LucyRTL8125Ethernet/releases)（仅支持RTL8125B）。
 * 对于英特尔的I225-V网卡，补丁在桌面 [Comet Lake DeviceProperties](config.plist/comet-lake.md#deviceproperties) 提到.
-  * 对于macOS 13及以上版本，支持I225-V网卡的next被删除，取而代之的是DriverKit DEXT。这个DEXT需要工作的VT-d，所以我们建议重用旧的kext[AppleIntelI210Ethernet](extra-files/AppleIntelI210Ethernet.kext.zip)
+  * 对于macOS 13及以上版本，支持I225-V网卡的kext被删除，取而代之的是DriverKit DEXT。这个DEXT需要可用的VT-d，所以我们建议改用旧的kext[AppleIntelI210Ethernet](extra-files/AppleIntelI210Ethernet.kext.zip)
     * Monterey 和 更老的版本无须担心
+    * 使用I226-V或不使用VT-d的用户，也可以改用 [AppleIGC](https://github.com/SongXiaoXi/AppleIGC/releases)
   * 需要 macOS 10.15 或更新版本
 * 对于Intel的I350网卡，补丁在HEDT [Sandy and Ivy Bridge-E DeviceProperties](config-HEDT/ivy-bridge-e.md#deviceproperties) 部分中提到。不需要kext。
   * 需要 OS X 10.10 或更新版本

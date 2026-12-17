@@ -7,7 +7,7 @@
 
 ## 下载macOS:现代OS
 
-此方法允许您下载macOS 10.13及更新版本，10.12及更早版本请参见 [下载 macOS: Legacy OS](#downloading-macos-legacy-os).
+此方法允许您下载macOS 10.13及更新版本，10.12及更早版本请参见 [下载 macOS: 传统OS](#下载macos-传统os).
 
 * **macOS 12及以上版本注**:由于最新macOS版本对USB堆栈进行了更改，因此在安装macOS之前，强烈建议您映射USB端口(使用USBToolBox)。
   * <span style="color:red"> 注意: </span> 在macOS 11.3及更新版本中，[XhciPortLimit被打破，导致引导循环](https://github.com/dortania/bugtracker/issues/162)。
@@ -15,15 +15,16 @@
 
 在符合你想要安装的OS版本要求的macOS机器上，直接进入App Store:
 
-* [使用 App Store](#using-app-store)
+* [使用 App Store](#使用-app-store)
 
 对于需要特定操作系统版本或无法从App Store下载的机器:
 
-[[toc]]
+* [命令行软件更新实用程序](#命令行软件更新实用程序)
+* [Munki的InstallInstallMacOS实用程序](#munki的installinstallmacos实用程序)
 
 ## 使用 App Store
 
-在符合你想要安装的操作系统版本要求的macOS机器上，直接进入App Store下载所需的操作系统版本，然后继续 [**设置安装程序**](#setting-up-the-installer).
+在符合你想要安装的操作系统版本要求的macOS机器上，直接进入App Store下载所需的操作系统版本，然后继续 [**设置安装程序**](#设置安装程序).
 
 ## 命令行软件更新实用程序
 
@@ -37,7 +38,7 @@ softwareupdate --list-full-installers; echo; echo "Please enter version number y
 
 这将为您提供一个可供选择的可用版本列表。
 一旦下载，它将保存在您的应用程序文件夹。
-您可以继续[**设置安装程序**](#setting-up-the-installer).
+您可以继续[**设置安装程序**](#设置安装程序).
 
 ## Munki的InstallInstallMacOS实用程序
 
@@ -82,7 +83,7 @@ mkdir -p ~/macOS-installer && cd ~/macOS-installer && curl https://raw.githubuse
 
 ![](../images/installer-guide/mac-install-md/munki-dmg.png)
 
-从这里，跳转到[设置安装程序](#setting-up-the-installer) 来完成你的工作。如果你想检查下载的完整性，你可以检查[这个校验存储库](https://github.com/notpeter/apple-installer-checksums), 不过请注意，这些校验和是众包的，可能不是检查真实性的可靠方法。
+从这里，跳转到[设置安装程序](#设置安装程序) 来完成你的工作。如果你想检查下载的完整性，你可以检查[这个校验存储库](https://github.com/notpeter/apple-installer-checksums), 不过请注意，这些校验和是众包的，可能不是检查真实性的可靠方法。
 
 ## 下载macOS:传统OS
 
@@ -99,9 +100,9 @@ mkdir -p ~/macOS-installer && cd ~/macOS-installer && curl https://raw.githubuse
 
 现在我们将格式化USB为macOS安装程序和OpenCore做准备。我们希望使用带有GUID分区映射的macOS Extended (HFS+)。这将创建两个分区:主分区`MyVolume`和第二个名为`EFI`的分区，它用作引导分区，固件将在其中检查引导文件。
 
-* 注意1:通过格式化USB创建的`EFI`分区是隐藏的，直到你挂载它。稍后将在[设置OpenCore的EFI环境](#setting-up-opencores-efi-environment)时挂载
+* 注意1:通过格式化USB创建的`EFI`分区是隐藏的，直到你挂载它。稍后将在[设置OpenCore的EFI环境](#设置opencore的efi环境)时挂载
 * 注2:默认情况下，磁盘实用程序只显示分区-按Cmd/Win+2显示所有设备(或者你可以按查看按钮)
-* 注3:“Legacy macOS: 在线方法”部分的用户可以跳转到[设置OpenCore的EFI环境](#setting-up-opencores-efi-environment)
+* 注3:“Legacy macOS: 在线方法”部分的用户可以跳转到[设置OpenCore的EFI环境](#设置opencore的efi环境)
 
 ![格式化USB](../images/installer-guide/mac-install-md/format-usb.png)
 
@@ -213,6 +214,6 @@ sudo ~/Downloads/OpenCore/Utilities/legacyBoot/BootInstall_X64.tool
 
 你会注意到，打开EFI分区后，它是空的。这就是乐趣的开始。
 
-![EEFI空分区](../images/installer-guide/mac-install-md/base-efi.png)
+![空EFI分区](../images/installer-guide/mac-install-md/base-efi.png)
 
-## 现在所有这些都完成了，前往[设置EFI](./opencore-efi.md) 来完成你的工作
+现在所有这些都完成了，前往[设置EFI](./opencore-efi.md) 来完成你的工作
