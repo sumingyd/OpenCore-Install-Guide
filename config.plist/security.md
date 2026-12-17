@@ -9,7 +9,8 @@ config.plist中的这些设置可以限制OpenCore引导哪些macOS版本。在�
 OpenCore默认启用 [Apple Secure Boot](https://sumingyd.github.io/OpenCore-Post-Install/universal/security/applesecureboot.html#what-is-apple-secure-boot) 。
 这将支持安全功能，如验证macOS的“boot.efi”，其副作用是限制OpenCore将引导哪些macOS版本。
 
-* Big Sur 及以上 (11.0+): 建议设置为 `Default`.
+* Sonoma 到 Tahoe (14.4 - 26.x): 为了能够更新，请设置为 `Disabled`。更多信息请查看 [Tahoe](../extras/tahoe.md) 的 `OTA 更新` 部分。
+* Big Sur 到 Sonoma (11.0 - 14.3): 建议设置为 `Default`.
 * High Sierra-Catalina (10.13-10.15):
   * 如果你的型号没有在下面列出，设置为`Disabled`
   * 如果运行 NVIDIA Web Drivers, 请将其设置为 `Disabled`.
