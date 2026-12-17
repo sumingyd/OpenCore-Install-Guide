@@ -165,7 +165,7 @@ kext是**k**ernel**ext**ension,你可以把它想象成macOS的驱动程序，�
   * 大多数运行Intel网卡的AMD主板都需要
   * 需要macOS 12及以上版本
 * [SmallTreeIntel82576](https://github.com/khronokernel/SmallTree-I211-AT-patch/releases)
-  * 在macOS版本上运行到Big Sur的I211网卡需要，基于SmallTree kext，但补丁支持I211(在macOS 12 [Monterey](./extras/monterey.md#ethernet) 或以上不起作用)
+  * 在macOS版本上运行到Big Sur的I211网卡需要，基于SmallTree kext，但补丁支持I211(在macOS 12 [Monterey](./extras/monterey.md#以太网) 或以上不起作用)
   * 大多数运行Intel网卡的AMD主板都需要
   * 需要OS X 10.9-12(v1.0.6)， macOS 10.13-14(v1.2.5)， macOS 10.15+(v1.3.0)
 * [AtherosE2200Ethernet](https://github.com/Mieze/AtherosE2200Ethernet/releases)
@@ -325,7 +325,7 @@ pci14e4,1686 = Broadcom BCM57766
 * [AirportBrcmFixup](https://github.com/acidanthera/AirportBrcmFixup/releases)
   * 用于为非apple /非fenvi Broadcom卡打补丁 **不能在Intel, Killer, Realtek等上工作**
   * 需要OS X 10.10或更新的版本
-  * 关于Big Sur参见[Big Sur 已知问题](./extras/big-sur#known-issues) 了解关于AirPortBrcm4360驱动器的额外步骤。
+  * 关于Big Sur参见[Big Sur 已知问题](./extras/big-sur#已知问题) 了解关于AirPortBrcm4360驱动器的额外步骤。
 * [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/releases)
   * 用于在Broadcom蓝牙芯片组上上传固件，所有非apple /非fenvi机场卡都需要。
   * 与BrcmFirmwareData.kext配对
