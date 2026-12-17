@@ -19,9 +19,9 @@
 
 如果你在这一点上启动有问题，主要检查:
 
-* [卡在 `no vault provided!`](./extended/opencore-issues.md#stuck-on-no-vault-provided)
-* [看不到 macOS 分区](./extended/opencore-issues.md#can-t-see-macos-partitions)
-* [引导 OpenCore 重启到 BIOS](./extended/opencore-issues.md#booting-opencore-reboots-to-bios)
+* [卡在 `no vault provided!`](./extended/opencore-issues.md#卡在-no-vault-provided)
+* [看不到 macOS 分区](./extended/opencore-issues.md#无法看到macos分区)
+* [引导 OpenCore 重启到 BIOS](./extended/opencore-issues.md#引导opencore重启到bios)
 
 关于其他可能的问题，请参见:
 
@@ -33,9 +33,9 @@
 
 这是macOS的引导加载程序(boot.efi)出现的地方，具体来说，它所做的是为内核加载准备环境，以及OpenCore注入kext的地方。如果你在这一点上卡住了，很可能是加载内核有问题，主要的罪魁祸首是:
 
-* [卡在 EndRandomSeed](./extended/kernel-issues.md#stuck-on-endrandomseed)
-* [卡在 `[EB|#LOG:EXITBS:START]`](./extended/kernel-issues.md#stuck-on-eb-log-exitbs-start)
-* [收到 `Couldn't allocate runtime area` errors](./extended/kernel-issues.md#couldn-t-allocate-runtime-area-errors)
+* [卡在 EndRandomSeed](./extended/kernel-issues.md#卡在-end-randomseed)
+* [卡在 `[EB|#LOG:EXITBS:START]`](./extended/kernel-issues.md#卡在-eb-log-exitbs-start)
+* [收到 `Couldn't allocate runtime area` errors](./extended/kernel-issues.md#couldn-t-allocate-runtime-area-错误)
 
 关于其他可能的问题，请参见:
 
@@ -57,8 +57,8 @@
 
 查看此处获取更多故障诊断信息:
 
-* [卡在 Kernel Panic `Cannot perform kext summary`](./extended/kernel-issues.md#kernel-panic-cannot-perform-kext-summary)
-* [卡在 Kernel Panic on `Invalid frame pointer`](./extended/kernel-issues.md#kernel-panic-on-invalid-frame-pointer)
+* [卡在 Kernel Panic `Cannot perform kext summary`](./extended/kernel-issues.md#内核崩溃-cannot-perform-kext-summary)
+* [卡在 Kernel Panic on `Invalid frame pointer`](./extended/kernel-issues.md#内核崩溃-invalid-frame-pointer)
 
 ![](../images/troubleshooting/boot-md/5-apfs-module.png)
 
@@ -75,13 +75,13 @@
 
 关于如何绕过这个区域的更多具体信息，请参阅这里:
 
-* [卡在 `RTC...`, `PCI Configuration Begins`, `Previous Shutdown...`, `HPET`, `HID: Legacy...`](./extended/kernel-issues.md#stuck-on-rtc-pci-configuration-begins-previous-shutdown-hpet-hid-legacy)
+* [卡在 `RTC...`, `PCI Configuration Begins`, `Previous Shutdown...`, `HPET`, `HID: Legacy...`](./extended/kernel-issues.md#卡在-rtc-pci-configuration-begins-previous-shutdown-hpet-hid-legacy)
 
 ![](../images/troubleshooting/boot-md/6-USB-setup.png)
 
 这就是15端口限制和USB映射发挥作用的地方，也是臭名昭著的 "Waiting for Root Device" 错误弹出的地方，主要检查:
 
-* ["Waiting for Root Device" 或禁止符号错误](./extended/kernel-issues.md#waiting-for-root-device-or-prohibited-sign-error)
+* ["Waiting for Root Device" 或禁止符号错误](./extended/kernel-issues.md#waiting-for-root-device-或-prohibited-sign-错误)
 
 ![](../images/troubleshooting/boot-md/8-dsmos-arrived.png)
 
@@ -110,8 +110,8 @@
 
 这里我们进入了GPU驱动程序初始化，WhateverGreen也在这里发挥了它的魔力。这里的错误通常是由于GPU，而不是WhateverGreen本身，主要的罪魁祸首:
 
-* [卡在或靠近 `IOConsoleUsers: gIOScreenLock...`](./extended/kernel-issues.md#stuck-on-or-near-ioconsoleusers-gioscreenlock-giolockstate-3)
-* [`IOConsoleUsers: gIOScreenLock...`后出现黑屏…](./extended/kernel-issues.md#black-screen-after-ioconsoleusers-gioscreenlock-on-navi)
+* [卡在或靠近 `IOConsoleUsers: gIOScreenLock...`](./extended/kernel-issues.md#卡在或靠近-ioconsoleusers-gioscreenlock-giolockstate-3)
+* [`IOConsoleUsers: gIOScreenLock...`后出现黑屏…](./extended/kernel-issues.md#在navi上-ioconsoleusers-gioscreenlock-之后出现黑屏)
 
 ## macOS切换
 
@@ -119,6 +119,6 @@
 
 你终于摆脱了所有的啰嗦!如果在啰嗦模式过去了这么多之后，你还在纠结于苹果的logo，那么有几件事需要检查:
 
-* [macOS 在登录前冻结](./extended/kernel-issues.md#macos-frozen-right-before-login)
-* [`IOConsoleUsers: gIOScreenLock...` 后出现黑屏…](./extended/kernel-issues.md#black-screen-after-ioconsoleusers-gioscreenlock-on-navi)
-* [在macOS安装程序30秒后冻结](./extended/userspace-issues.md#frozen-in-the-macos-installer-after-30-seconds)
+* [macOS 在登录前冻结](./extended/kernel-issues.md#macos在登录前就冻结了)
+* [`IOConsoleUsers: gIOScreenLock...` 后出现黑屏…](./extended/kernel-issues.md#在navi上-ioconsoleusers-gioscreenlock-之后出现黑屏)
+* [在macOS安装程序30秒后冻结](./extended/userspace-issues.md#在macos安装程序中停留在剩余30秒)

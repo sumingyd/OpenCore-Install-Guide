@@ -4,7 +4,7 @@
 | :--- | :--- |
 | 初始macOS支持 | OS X 10.7, Lion |
 | 最后支持的操作系统 | macOS 12 Monterey |
-| 注1 | Ventura信息请参见[macOS 13 Ventura](../extras/Ventura.md#dropped-cpu-support) |
+| 注1 | Ventura信息请参见[macOS 13 Ventura](../extras/ventura.md#去掉的cpu支持) |
 | Note 2 | Ivy Bridge iGPUs are only supported up-to macOS 11 |
 
 ## 起点
@@ -439,7 +439,7 @@ For us, we'll be using the boot-arg `alcid=xxx` instead to accomplish this. `alc
   * `0`允许您查看所有可用的驱动器，请参阅[安全](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html)部分了解更多详细信息。**如果设置为默认，将不会启动USB设备**
 * **SecureBootModel**: Default
   * 在macOS中控制Apple的安全启动功能，请参阅[安全](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html) 部分了解更多细节。
-  * 注意:用户可能会发现在已经安装的系统上升级OpenCore可能会导致早期引导失败。要解决这个问题，请参见这里:[卡在 OCB: LoadImage failed - Security Violation](/troubleshooting/extended/kernel-issues.md#stuck-on-ocb-loadimage-failed-security-violation)
+  * 注意:用户可能会发现在已经安装的系统上升级OpenCore可能会导致早期引导失败。要解决这个问题，请参见这里:[卡在 OCB: LoadImage failed - Security Violation](/troubleshooting/extended/kernel-issues.md#卡在-ocb-loadimage-failed-security-violation)
 
 :::
 
@@ -519,7 +519,7 @@ OpenCore的NVRAM GUID，主要针对RTC内存修复用户
 
 * **csr-active-config**: `00000000`
   * '系统完整性保护' (SIP)的设置。通常建议通过恢复分区使用`csrutil`进行更改。
-  * 默认情况下，csr-active-config设置为`00000000`，以启用系统完整性保护。您可以选择许多不同的值，但总的来说，为了最佳安全实践，我们建议启用此选项。更多信息可以在我们的故障排除页面中找到:[禁用SIP](../troubleshooting/extended/post-issues.md#disabling-sip)
+  * 默认情况下，csr-active-config设置为`00000000`，以启用系统完整性保护。您可以选择许多不同的值，但总的来说，为了最佳安全实践，我们建议启用此选项。更多信息可以在我们的故障排除页面中找到:[禁用SIP](../troubleshooting/extended/post-issues.md#禁用-sip)
 
 * **run-efi-updater**: `No`
   * 这用于防止苹果的固件更新包安装的时候破坏引导顺序;这很重要，因为这些固件更新(意味着mac)将无法工作。

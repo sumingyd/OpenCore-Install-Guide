@@ -60,7 +60,7 @@ date 0901000019
 * Coffee Lake和较新的笔记本电脑，在启动参数中添加 `-igfxblr`
   * 或者，添加 `enable-backlight-registers-fix | Data | 01000000` 到 `PciRoot(0x0)/Pci(0x2,0x0)`
 
-此外，请验证[卡在或接近 `IOConsoleUsers: gIOScreenLock...`](#stuck-on-or-near-ioconsoleusers-gioscreenlock-giolockstate-3)中提到的问题
+此外，请验证[卡在或接近 `IOConsoleUsers: gIOScreenLock...`](#卡在或靠近-ioconsoleusers-gioscreenlock-giolockstate-3)中提到的问题
 
 ## 在 Navi 上 `IOConsoleUsers: gIOScreenLock...` 后黑屏
 
@@ -90,7 +90,7 @@ Skip: 0
 
 ## 在macOS安装程序中停留在剩余30秒
 
-这可能是由于错误或完全缺少 NullCPUPowerManagement，一个托管在 AMD OSX 的香草指南是损坏的。去喊香妮把它修好。要解决这个问题，请从`Kernel -> Add`和`EFI/OC/ kext`中移除 NullCPUPowerManagement，然后在`Kernel -> Emulate`中启用`DummyPowerManagement`。
+这可能是由于NullCPUPowerManagement出错或完全缺失，AMD OSX上托管的一份原版指南是坏的，去催 Shiny 把它修好。要解决这个问题，请从`Kernel -> Add`和`EFI/OC/ kext`中移除 NullCPUPowerManagement，然后在`Kernel -> Emulate`中启用`DummyPowerManagement`。
 
 ## 数据和隐私屏幕显示后 15h/16h重启CPU
 
@@ -124,7 +124,7 @@ Skip: 0
 
 这是5个问题中的1个(或多个):
 
-* 格式化分区而不是驱动器，参见[MediaKit报告空间不足](#mediakit-reports-not-enough-space)
+* 格式化分区而不是驱动器，参见[MediaKit报告空间不足](#mediakit报告空间不足)
 * DiskUtility有一个奇怪的bug，它会在第一次擦除时失败，然后尝试再次擦除
 * BIOS中的SATA热插拔支持导致问题(尝试禁用此选项)
 * 旧固件，确保驱动器使用最新的固件
@@ -160,7 +160,7 @@ Skip: 0
 * 确保你有可用的以太网或WiFi连接
   * 在安装程序的“工具”标题下打开“网络工具”，看看你的网卡是否显示出来
     * 如果你的网卡**没有**显示，很可能是你使用了不正确的网络kext
-      * 请参考这里: [网卡 Kexts](../../ktext.md#ethernet) 和[查找你的硬件](../../find-hardware.md)
+      * 请参考这里: [网卡 Kexts](../../ktext.md#网络适配器) 和[查找你的硬件](../../find-hardware.md)
     * 如果网卡**显示**，接下来在安装程序的终端运行`ping -c3 www.baidu.com`以确保网络连接正常
       * 如果没有显示，说明你的网络或kext出问题了
         * 如果新版本的硬件有奇怪的bug，我们建议尝试旧版本的kext
@@ -197,7 +197,7 @@ config.plist -> Kernel -> Patch:
 
 :::
 
-## 卡在`您的Mac需要更新固件才能安装到此卷`上
+## 卡在 `您的Mac需要更新固件才能安装到此卷` 上
 
 如果系统提示您更新固件以安装APFS卷，这可能表明是一个过时的SMBIOS表。首先，验证以下几点:
 

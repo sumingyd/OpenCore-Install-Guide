@@ -99,7 +99,7 @@ This section is allowing devices to be passthrough to macOS that are generally i
   * 允许slide变量在安全模式下使用。
 * **EnableWriteUnprotector**: NO
   * 这一选项和RebuildAppleMemoryMap通常会发生冲突，建议在较新的平台上启用后者并禁用此条目。
-  * 然而，由于原始设备制造商没有使用最新的EDKII版本，您可能会发现上述组合将导致早期启动失败。这是由于缺少`MEMORY_ATTRIBUTE_TABLE`，因此我们建议禁用RebuildAppleMemoryMap并启用EnableWriteUnprotector。有关此问题的更多信息见[故障排除部分](/troubleshooting/extended/kernel-issues.md#stuck-on-eb-log-exitbs-start).
+  * 然而，由于原始设备制造商没有使用最新的EDKII版本，您可能会发现上述组合将导致早期启动失败。这是由于缺少`MEMORY_ATTRIBUTE_TABLE`，因此我们建议禁用RebuildAppleMemoryMap并启用EnableWriteUnprotector。有关此问题的更多信息见[故障排除部分](/troubleshooting/extended/kernel-issues.md#卡在-eb-log-exitbs-start).
 * **ProtectUefiServices**: NO
   * 保护UEFI服务不被固件覆盖，主要与vm、Icelake和Z390系统有关。
   * 如果在Z390上，**启用此选项**。
@@ -296,13 +296,13 @@ config.plist还没有这个部分，所以你必须手动创建它。
 * **ExtendBTFeatureFlags** NO
   * 对于那些非apple /非fenvi卡有连续性问题的人很有帮助
 * **LapicKernelPanic**: NO
-  * 在AP core lapic中断上禁用内核恐慌，这通常是HP系统需要的。相当于Clover的 `Kernel LAPIC`
+  * 在AP core lapic中断上禁用内核崩溃，这通常是HP系统需要的。相当于Clover的 `Kernel LAPIC`
 * **LegacyCommpage**: NO
   * 解决macOS中64位cpu的SSSE3需求，主要与64位Pentium 4 cpu(即Prescott)相关
 * **PanicNoKextDump**: YES
   * 允许在发生内核严重故障时读取内核严重故障日志
 * **PowerTimeoutKernelPanic**: YES
-  * 帮助修复macOS Catalina中与Apple驱动程序有关的电源变化的内核恐慌，最显著的是数字音频。
+  * 帮助修复macOS Catalina中与Apple驱动程序有关的电源变化的内核崩溃，最显著的是数字音频。
 * **SetApfsTrimTimeout**: `-1`
   * 为ssd上的APFS文件系统设置微调超时，以微秒为单位，仅适用于macOS 10.14和更新版本有问题的ssd。
 * **XhciPortLimit**: YES
@@ -423,12 +423,12 @@ config.plist还没有这个部分，所以你必须手动创建它。
   * 显示更多调试信息，需要OpenCore的调试版本
 * **Vault**: `Optional`
   * 我们不会处理vault，所以我们可以忽略它，**您将无法使用这个set来引导。**
-  *这是一个单词，省略此设置是不可选的。如果你不把它设置为`Optional`，你会后悔的，注意它是区分大小写的
+  * 这是一个单词，省略此设置是不可选的。如果你不把它设置为`Optional`，你会后悔的，注意它是区分大小写的
 * **ScanPolicy**: `0`
   * `0`允许您查看所有可用的驱动器，请参阅[安全](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html) 部分了解更多详细信息。**如果设置为默认，将不会启动USB设备**
 * **SecureBootModel**: Default
   * 在macOS中控制Apple的安全启动功能，请参阅[Security](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html) 部分了解更多细节。
-  * 注意:用户可能会发现在已经安装的系统上升级OpenCore可能会导致早期引导失败。要解决这个问题，请参见这里: [卡在 OCB: LoadImage failed - Security Violation](/troubleshooting/extended/kernel-issues.md#stuck-on-ocb-loadimage-failed-security-violation)
+  * 注意:用户可能会发现在已经安装的系统上升级OpenCore可能会导致早期引导失败。要解决这个问题，请参见这里: [卡在 OCB: LoadImage failed - Security Violation](/troubleshooting/extended/kernel-issues.md#卡在-ocb-loadimage-failed-security-violation)
 
 :::
 
@@ -508,7 +508,7 @@ OpenCore的NVRAM GUID，主要与RTCMemoryFixup用户相关
 
 * **csr-active-config**: `00000000`
   * 设置“系统完整性保护”(SIP)。通常建议通过恢复分区使用`csrutil`进行更改。
-  * 默认情况下，csr-active-config设置为`00000000`，以启用系统完整性保护。您可以选择许多不同的值，但总的来说，为了最佳安全实践，我们建议启用此选项。更多信息可以在我们的故障排除页面中找到:[禁用SIP](../troubleshooting/extended/post-issues.md#disabling-sip)
+  * 默认情况下，csr-active-config设置为`00000000`，以启用系统完整性保护。您可以选择许多不同的值，但总的来说，为了最佳安全实践，我们建议启用此选项。更多信息可以在我们的故障排除页面中找到:[禁用SIP](../troubleshooting/extended/post-issues.md#禁用-sip)
 
 * **run-efi-updater**: `No`
   * 这用于防止苹果的固件更新包安装和破坏引导顺序;这很重要，因为这些固件更新(意味着mac)将无法工作。

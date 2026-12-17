@@ -6,7 +6,7 @@
 
 * 4GB 的 U 盘
 
-* 对于大于 16GB 的 USB ，使用 [Rufus method](#rufus-method) 格式化成 FAT32。
+* 对于大于 16GB 的 USB ，使用 [Rufus 方法](#rufus-方法) 格式化成 FAT32。
 
 * [macrecovery.py](https://github.com/acidanthera/OpenCorePkg/releases)
   * 这需要 [安装 Python 3](https://www.python.org/downloads/)
@@ -84,13 +84,13 @@ py macrecovery.py -b Mac-937A206F2EE63C01 -m 00000000000000000 download
 
 在这里，我们将格式化我们的USB并将macOS添加到其中，我们有3个选项：
 
-* [磁盘管理方法](#disk-management-method)
+* [磁盘管理方法](#磁盘管理方法)
   * 基于GUI，最简单的方式
   * 仅支持UEFI系统(例如:2012+)
-* [Rufus 方法](#rufus-method)
+* [Rufus 方法](#rufus-方法)
   * 基于GUI，最简单的方式
   * 用于更大的USB驱动器(16GB以上)
-* [diskpart 方法](#diskpart-method)
+* [diskpart 方法](#diskpart-方法)
   * 基于命令行，更多的工作
   * 传统系统所需(如：非uefi, 2012年之前)
 

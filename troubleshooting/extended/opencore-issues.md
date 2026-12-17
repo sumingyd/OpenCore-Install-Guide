@@ -6,13 +6,13 @@
 
 ## 在出现选择菜单之前卡在黑屏上
 
-这可能是您的固件或OpenCore上的一些错误，特别是它在加载所有驱动程序和显示菜单时有问题。诊断它的最佳方法是通过[OpenCore的DEBUG Build](./../ DEBUG .md)并检查日志OpenCore是否实际加载，如果是，则是什么卡住了。
+这可能是您的固件或OpenCore上的一些错误，特别是它在加载所有驱动程序和显示菜单时有问题。诊断它的最佳方法是通过[OpenCore的DEBUG Build](./../debug.md)并检查日志OpenCore是否实际加载，如果是，则是什么卡住了。
 
 **OpenCore未加载的情况**:
 
 * 如果在设置了OpenCore的DEBUG版本，Target设置为67后，仍然没有日志，则可能存在以下问题:
   * 不正确的USB文件夹结构
-    * 参见[引导OpenCore重启到BIOS](#booting-opencore-reboots-to-bios) 了解更多信息
+    * 参见[引导OpenCore重启到BIOS](#引导opencore重启到bios) 了解更多信息
   * 固件不支持UEFI
     * 你需要设置DuetPkg，这在[macOS](../../installer-guide/mac-install.md) 和 [Windows](../../installer-guide/windows-install.md) 安装页面中都有介绍
 

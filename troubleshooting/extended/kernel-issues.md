@@ -9,16 +9,16 @@
 本节将分为3部分，请仔细阅读。
 
 * [启动器问题](#启动器问题)
-* [内核补丁问题](#kernel-patch-issues)
-* [UEFI 问题](#uefi-issues)
-* [虚拟机问题](#virtual-machine-issues)
+* [内核补丁问题](#内核补丁问题)
+* [UEFI 问题](#uefi-问题)
+* [虚拟机问题](#虚拟机问题)
 
 ### 启动器问题
 
 在Booter部分需要注意的主要问题有:
 
 * **DevirtualiseMmio**
-  * 某些MMIO空间仍然需要正常工作，所以你需要在 Booter -> MmioWhitelist 中排除这些区域或完全禁用此选项。 更多信息在这里: [Using DevirtualiseMmio](../../extras/kaslr-fix.md#using-devirtualisemmio)
+  * 某些MMIO空间仍然需要正常工作，所以你需要在 Booter -> MmioWhitelist 中排除这些区域或完全禁用此选项。 更多信息在这里: [Using DevirtualiseMmio](../../extras/kaslr-fix.md#使用-devirtualisemmio)
   * 对于TRx40用户，启用此功能
   * 对于X99的用户，禁用这种功能，因为它会被某些固件破坏
 
@@ -125,11 +125,11 @@ max_cpus_from_firmware not yet initialized
 
 ![](../../images/troubleshooting/kernel-debugging-md/endrandomseed.jpg)
 
-与上面相同的问题，请参阅此处了解更多详细信息: [卡在 `[EB|#LOG:EXITBS:START]`](#stuck-on-eb-log-exitbs-start)
+与上面相同的问题，请参阅此处了解更多详细信息: [卡在 `[EB|#LOG:EXITBS:START]`](#卡在-eb-log-exitbs-start)
 
 ## 在OpenCore中选择macOS分区后卡住
 
-与上面相同的问题，请参阅此处了解更多详细信息: [卡在 `[EB|#LOG:EXITBS:START]`](#stuck-on-eb-log-exitbs-start)
+与上面相同的问题，请参阅此处了解更多详细信息: [卡在 `[EB|#LOG:EXITBS:START]`](#卡在-eb-log-exitbs-start)
 
 * 注意:启用[DEBUG OpenCore](../debug.html) 也可以帮助揭示一些信息
 
@@ -137,9 +137,9 @@ max_cpus_from_firmware not yet initialized
 
 此错误可能有多种原因:
 
-* 此错误可能有多种原因:
+* 在BIOS中启用了兼容性支持模块(CSM):
 
-  也可以称为遗留引导支持，加载遗留选项rom /OPROMs
+  也可能被称为传统引导支持(Legacy Boot Support)、加载传统选项ROM(Load Legacy Option ROMs/OPROMs)
 
 * ProvideCurrentCpuInfo功能(统一补丁所需)与您的固件不兼容:
 
@@ -155,7 +155,7 @@ max_cpus_from_firmware not yet initialized
 
 * `DevirtualiseMmio`
   * 某些MMIO空间仍然需要正确运行，因此您需要在Booter -> MmioWhitelist中排除这些区域或完全禁用此功能
-  * 更多信息:[使用 DevirtualiseMmio](../../extras/kaslr-fix.md#using-devirtualisemmio)
+  * 更多信息:[使用 DevirtualiseMmio](../../extras/kaslr-fix.md#使用-devirtualisemmio)
 
 * `SetupVirtualMap`
   * 大多数固件都需要这个功能，如果没有这个功能，内核崩溃就很常见，所以如果还没有启用它的话就启用它
@@ -534,7 +534,7 @@ Skip: 0
 * 带有可执行文件的kext有它们，而plist只有kext没有(即USBmap.kext, XHCI-unspported.kext等不包含可执行文件)
 * 不要在config.plist中包含多个相同的kext。包括来自多个kext的VoodooInput的多个副本，我们建议选择配置数组中的第一个kext，并禁用其他kext)
 
-注意:此错误可能看起来也非常类似于 [内核崩溃在 `Invalid frame pointer`](#kernel-panic-on-invalid-frame-pointer)
+注意:此错误可能看起来也非常类似于 [内核崩溃在 `Invalid frame pointer`](#内核崩溃-invalid-frame-pointer)
 
 ## 内核崩溃 `AppleIntelMCEReporter`
 

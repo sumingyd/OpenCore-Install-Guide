@@ -4,7 +4,7 @@
 
 [[toc]]
 
-## 无法运行`acpidump.efi`
+## 无法运行 `acpidump.efi`
 
 调用OpenCore shell:
 

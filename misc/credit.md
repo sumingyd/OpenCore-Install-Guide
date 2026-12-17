@@ -15,7 +15,7 @@
 * [AlGrey#9303](https://amd-osx.com/forum/memberlist.php?mode=viewprofile&u=10918&sid=e0feb8a14a97be482d2fd68dbc268f97)
   * AMD内核补丁
 * [NoOne/IOIIIO](https://github.com/IOIIIO)
-  * 原始的AMD香草指南
+  * 原始的 AMD 原版指南
   * 修正AMD部分的指南
 * [DhinakG](https://github.com/dhinakg)
   * 随机指导相关的东西和维护指南
@@ -50,7 +50,7 @@
 * [AppleALC Supported Codecs](https://github.com/acidanthera/AppleALC/wiki/Supported-codecs)
 * [gfxutil](https://github.com/acidanthera/gfxutil/releases)
 
-对于那些对本指南有建议或问题的人，你可以在 [这里](https://github.com//OpenCore-Install-Guide)找到这个网站的GitHub仓库。
+对于那些对本指南有建议或问题的人，你可以在 [这里](https://github.com/sumingyd/OpenCore-Install-Guide)找到这个网站的GitHub仓库。
 
 **资料来源**:
 

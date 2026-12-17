@@ -36,7 +36,7 @@
 
 * **Target**: `67`
   * 启用OpenCore调试输出
-  * `Target` = `75`添加额外的串行输出标志(`0x08`)，如果你[计划使用串行](#serial-setup-optional)
+  * `Target` = `75`添加额外的串行输出标志(`0x08`)，如果你[计划使用串行](#串行设置-可选)
   * 你可以在这里计算你自己的值:[OpenCore调试](./debug.md)
   
 ### NVRAM
@@ -74,7 +74,7 @@
 * **igdebug=0xff**
   * 开启iGPU相关的调试，在使用iGPU系统时很有用
 * **serial=5**
-  * 将输出重定向到串行如果你[计划使用串行](#serial-setup-optional)
+  * 将输出重定向到串行如果你[计划使用串行](#串行设置-可选)
   * 推荐用于PCI配置之前的早期内核输出
 * **acpi_layer=0x8**
   * 启用`ACPI_TABLES`调试，参见[acoutput.h](https://github.com/acpica/acpica/blob/master/source/include/acoutput.h) 了解更多信息
@@ -85,9 +85,9 @@
 
 ## 串行设置(可选)
 
-* [硬件设置](#hardware-setup)
-* [EFI 设置](#efi-setup)
-* [Config.plist 设置](#config-plist-setup)
+* [硬件设置](#硬件设置)
+* [EFI 设置](#efi-设置)
+* [Config.plist 设置](#config-plist-设置)
 
 虽然是可选的，但串行仍然对抓取所有的信息超级有帮助。这也是正确记录超早期内核崩溃的唯一方法(例如在`[EB|# log:EXITBS:START]`之后的事情)
 
@@ -150,8 +150,8 @@ OpenCore手册通常建议CP21202-based UART设备:
 
 ## 内核调试工具包(可选)
 
-* [KDK on an Installed OS](#kdk-on-an-installed-os)
-* [Uninstalling the KDK](#uninstalling-the-kdk)
+* [KDK on an Installed OS](#kdk在已安装的操作系统上)
+* [Uninstalling the KDK](#卸载kdk)
 
 内核调试工具包(kdk)是一种从内核和核心kext获取更多日志信息的好方法，kdk具体来说是苹果自己提供的macOS核心基础的调试版本。它们包括更多的日志记录和断言，允许您更直接地查看设置中的问题。但是请注意，我们不会讨论桥接调试或 `lldb` 的用法。
 
@@ -201,7 +201,7 @@ sw_vers | grep BuildVersion
 
 * 通过恢复禁用
 
-* [通过config.plist禁用](./extended/post-issues.md#disabling-sip)
+* [通过config.plist禁用](./extended/post-issues.md#禁用-sip)
 
 一般情况下，我们强烈建议恢复，以便通过NVRAM复位轻松恢复，但是一些用户可能需要通过NVRAM擦除禁用SIP。
 
@@ -365,7 +365,7 @@ csrutil authenticated-root enable # Big Sur+
 ```
 
 * config.plist更改(如果之前通过config.plist更改):
-  * [通过config.plist启用](./extended/post-issues.md#disabling-sip)
+  * [通过config.plist启用](./extended/post-issues.md#禁用-sip)
   
 #### 4. 清除引导参数
 

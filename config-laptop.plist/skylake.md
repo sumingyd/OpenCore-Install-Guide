@@ -153,7 +153,7 @@ config.plist还没有这个部分，所以你必须手动创建它。
 | **`02002619`** | NUC | Recommended for HD 540/550 |
 | **`05003B19`** | NUC | Recommended for HD 580 |
 
-**Note**: If booting macOS Ventura, you need to [spoof your iGPU](../extras/ventura.md#supported-hardware) as the closest Kaby Lake model.
+**Note**: If booting macOS Ventura, you need to [spoof your iGPU](../extras/ventura.md#支持的硬件) as the closest Kaby Lake model.
 
 #### Configuration Notes
 
@@ -455,7 +455,7 @@ config.plist还没有这个部分，所以你必须手动创建它。
   * `0`允许您查看所有可用的驱动器，请参阅[安全](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html)部分了解更多详细信息。**如果设置为默认，将不会启动USB设备**
 * **SecureBootModel**: Default
   * 在macOS中控制Apple的安全启动功能，请参阅[安全](https://sumingyd.github.io/OpenCore-Post-Install/universal/security.html) 部分了解更多细节。
-  * 注意:用户可能会发现在已经安装的系统上升级OpenCore可能会导致早期引导失败。要解决这个问题，请参见这里:[卡在 OCB: LoadImage failed - Security Violation](/troubleshooting/extended/kernel-issues.md#stuck-on-ocb-loadimage-failed-security-violation)
+  * 注意:用户可能会发现在已经安装的系统上升级OpenCore可能会导致早期引导失败。要解决这个问题，请参见这里:[卡在 OCB: LoadImage failed - Security Violation](/troubleshooting/extended/kernel-issues.md#卡在-ocb-loadimage-failed-security-violation)
 
 :::
 
@@ -531,7 +531,7 @@ OpenCore的NVRAM GUID，主要针对RTC内存修复用户
 
 * **csr-active-config**: `00000000`
   * '系统完整性保护' (SIP)的设置。通常建议通过恢复分区使用`csrutil`进行更改。
-  * 默认情况下，csr-active-config设置为`00000000`，以启用系统完整性保护。您可以选择许多不同的值，但总的来说，为了最佳安全实践，我们建议启用此选项。更多信息可以在我们的故障排除页面中找到:[禁用SIP](../troubleshooting/extended/post-issues.md#disabling-sip)
+  * 默认情况下，csr-active-config设置为`00000000`，以启用系统完整性保护。您可以选择许多不同的值，但总的来说，为了最佳安全实践，我们建议启用此选项。更多信息可以在我们的故障排除页面中找到:[禁用SIP](../troubleshooting/extended/post-issues.md#禁用-sip)
 
 * **run-efi-updater**: `No`
   * 这用于防止苹果的固件更新包安装的时候破坏引导顺序;这很重要，因为这些固件更新(意味着mac)将无法工作。
@@ -577,7 +577,7 @@ For this Skylake example, we'll choose the MacBookPro13,1 SMBIOS. The typical br
 | MacBookPro13,3 | Quad Core 45W | iGPU: HD 530 + dGPU: Radeon Pro 450/455 | 15" | Yes |
 | iMac17,1 | NUC Systems | iGPU: HD 530 + R9 290 |  N/A | No |
 
-**注2**:所有这些smbios都是在macOS Ventura中删除的。如果运行macOS Ventura，[使用Kaby Lake SMBIOS](../extras/ventura.md#supported-smbios).
+**注2**:所有这些smbios都是在macOS Ventura中删除的。如果运行macOS Ventura，[使用Kaby Lake SMBIOS](../extras/ventura.md#支持的机型).
 
 运行GenSMBIOS，选择选项1下载MacSerial，选择选项3下载SMBIOS。这将给我们一个类似于下面的输出:
 

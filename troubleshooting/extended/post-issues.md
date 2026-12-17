@@ -259,16 +259,16 @@ SIP 或更恰当地称为系统完整性保护，是一种安全技术，试图�
 
 在macOS Catalina及更新版本中，苹果将操作系统和用户数据分成了两个卷，其中系统卷默认是只读的。为了使这些驱动器可写，我们需要做以下几件事:
 
-*注意:如果系统分区被修改了，使用`SecureBootModel`的用户可能会进入RecoveryOS引导循环。要解决这个问题，请重置NVRAM并将`SecureBootModel`设置为`Disabled`
+* 注意:如果系统分区被修改了，使用`SecureBootModel`的用户可能会进入RecoveryOS引导循环。要解决这个问题，请重置NVRAM并将`SecureBootModel`设置为`Disabled`
 
 **macOS Catalina**
 
-1. [禁用SIP](#disabling-sip)
+1. [禁用SIP](#禁用-sip)
 2. 挂载驱动器可写 (在终端运行 `sudo mount -uw /`)
 
 **macOS Big Sur**
 
-1. [禁用SIP](#disabling-sip)
+1. [禁用SIP](#禁用-sip)
 2. 将驱动器挂载为可写(参见下面的命令链接)
 
 * *注意:由于操作系统更新在macOS Big Sur和更新的工作方式，更改系统卷实际上会破坏操作系统更新。请谨慎编辑
